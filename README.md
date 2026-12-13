@@ -4,6 +4,8 @@
 
 <h1 align="center">Open Map Video</h1>
 
+<p align="center">Turn your journeys into animated maps.</p>
+
 <p align="center">
   <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-macOS-arm64.dmg"><img src="site/download-macos.svg" width="184" alt="Download for macOS (Apple silicon)"></a>
   <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-Windows-x64.exe"><img src="site/download-windows-x64.svg" width="184" alt="Download for Windows x64 (Intel / AMD)"></a>
