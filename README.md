@@ -6,13 +6,13 @@
 
 <p align="center">Turn your journeys into animated maps.</p>
 
+Animate a journey, follow a river or show how a city grew. Open Map Video is a free desktop map editor for Apple silicon Macs and Windows 11. It runs locally without an account. The bundled atlas, route data and encoder let you work offline.
+
 <p align="center">
   <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-macOS-arm64.dmg"><img src="site/download-macos.svg" width="184" alt="Download for macOS (Apple silicon)"></a>
   <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-Windows-x64.exe"><img src="site/download-windows-x64.svg" width="184" alt="Download for Windows x64 (Intel / AMD)"></a>
   <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-Windows-arm64.exe"><img src="site/download-windows-arm64.svg" width="184" alt="Download for Windows ARM64 (Arm processors)"></a>
 </p>
-
-Animate a journey, follow a river or show how a city grew. Open Map Video is a free desktop map editor for Apple silicon Macs and Windows 11. It runs locally without an account. The bundled atlas, route data and encoder let you work offline.
 
 ![Open Map Video showing routes across Asia, a selected photo card, its settings and the timeline.](site/editor.png)
 
