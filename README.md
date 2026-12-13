@@ -1,6 +1,14 @@
-<img src="assets/icons/app.png" width="88" alt="Open Map Video icon">
+<p align="center">
+  <img src="assets/icons/app.png" width="96" alt="">
+</p>
 
-# Open Map Video
+<h1 align="center">Open Map Video</h1>
+
+<p align="center">
+  <a href="https://github.com/yordcode/open-map-video/releases/download/untagged-8da374bc772fe933b363/Open-Map-Video_1.0.0_aarch64.dmg"><img src="site/download-macos.svg" width="184" alt="Download for macOS (Apple silicon)"></a>
+  <a href="https://github.com/yordcode/open-map-video/releases/download/untagged-8da374bc772fe933b363/openmapvideo_1.0.0_x64-setup.exe"><img src="site/download-windows-x64.svg" width="184" alt="Download for Windows x64 (Intel / AMD)"></a>
+  <a href="https://github.com/yordcode/open-map-video/releases/download/untagged-8da374bc772fe933b363/openmapvideo_1.0.0_arm64-setup.exe"><img src="site/download-windows-arm64.svg" width="184" alt="Download for Windows ARM64 (Arm processors)"></a>
+</p>
 
 Animate a journey, follow a river or show how a city grew. Open Map Video is a free desktop map editor for Apple silicon Macs and Windows 11. It runs locally without an account. The bundled atlas, route data and encoder let you work offline.
 
