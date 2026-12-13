@@ -35,10 +35,9 @@ a { color: var(--link); text-decoration: none }
 a:hover { color: var(--hover) }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 5px; border-radius: 5px }
 .symbols { position: absolute; width: 0; height: 0 }
-header, .brand, nav, .downloads, .downloads a, .notice { display: flex; align-items: center }
+header, nav, .downloads, .downloads a, .notice { display: flex; align-items: center }
 header { max-width: 1220px; margin: auto; padding: 23px 40px; justify-content: space-between }
 
-.brand { color: var(--ink); gap: 9px; font-size: 20px; font-weight: 680; letter-spacing: -.7px }
 nav { gap: 30px; font-size: 14px; font-weight: 550 }
 nav a { padding: 12px 0 }
 .source { padding: 11px 17px; border: 1px solid var(--edge); border-radius: 30px }
@@ -53,11 +52,11 @@ main::before, main::after {
 }
 main::before { left: -23%; top: -42px }
 main::after { right: -23%; top: -106px; transform: rotate(177deg) }
-.hero { text-align: center; padding: clamp(32px, 4vw, 68px) 20px 0 }
+.hero { text-align: center; padding: clamp(16px, 2vw, 32px) 20px 0 }
+.logo { display: block; margin: auto }
+h1 { margin: 14px 0 12px; font-size: clamp(32px, 9vw, 76px); letter-spacing: -.038em; line-height: 1.08; font-weight: 710 }
 .version { color: var(--indigo); font-weight: 600; font-size: 14px }
 .version span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 10px 3px 7px; border-radius: 50%; background: #aaa0ed }
-h1 { margin: 18px 0; font-size: clamp(48px, 7.3vw, 100px); letter-spacing: -.038em; word-spacing: .035em; line-height: 1.06; font-weight: 710 }
-em { font-style: normal; color: var(--indigo) }
 .hero p { color: var(--muted); font-size: clamp(17px,1.6vw,21px); line-height: 1.48; margin: 0; letter-spacing: -.025em }
 .downloads { justify-content: center; gap: 12px; margin: 32px auto 0; max-width: 710px }
 .downloads a {
@@ -84,7 +83,6 @@ summary:hover, summary::marker { color: var(--indigo) }
   .downloads a { padding: 12px 18px }
   .hero { padding-top: 30px }
   .hero p { max-width: 390px; margin: auto }
-  .hero br { display: none }
   .info { grid-template-columns: 1fr; gap: 34px; margin-top: 55px }
   figure { width: 94%; margin-top: 30px; border-radius: 13px; padding: 4px }
   figure img { border-radius: 9px }
@@ -95,12 +93,13 @@ summary:hover, summary::marker { color: var(--indigo) }
 }
 @media(max-width: 560px) {
   header { padding: 12px 15px }
-  .brand { font-size: 17px; gap: 4px }
-  .brand img { width: 36px; height: 36px }
   nav a:not(.source) { display: none }
   .source { font-size: 13px; padding: 11px 12px }
-  h1 { font-size: clamp(44px, 12vw, 64px); max-width: 6em; margin: 16px auto }
   .hero .notice { font-size: 12px; gap: 11px; flex-wrap: wrap }
-  .hero p { max-width: 315px; text-wrap: balance }
+  .hero p { text-wrap: balance }
   .version { font-size: 13px }
+  .logo { width: 80px; height: 80px }
+}
+@media(max-width: 380px) {
+  .version span { display: none }
 }
