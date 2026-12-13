@@ -18,8 +18,8 @@ if repo:
         parser.error("Expected owner/repository")
     url = f"https://github.com/{repo}"
     html = html.replace("downloads/Open-Map-Video-1.0.0-source.zip", url)
-    html = html.replace("THIRD_PARTY.md", f"{url}/blob/v1.0.0/THIRD_PARTY.md")
-    html = html.replace('href="downloads/', f'href="{url}/releases/download/v1.0.0/')
+    html = html.replace("THIRD_PARTY.md", f"{url}/blob/main/THIRD_PARTY.md")
+    html = html.replace('href="downloads/', f'href="{url}/releases/latest/download/')
 else:
     html = html.replace("Unsigned builds", "Unsigned test builds").replace("↗", "↓")
     files = {}

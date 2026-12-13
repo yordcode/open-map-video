@@ -4,9 +4,9 @@ Download the installer and `SHA256SUMS.txt` from the **same release** in this re
 
 | Computer | File |
 | --- | --- |
-| Mac with Apple silicon | `Open-Map-Video_1.0.0_aarch64.dmg` |
-| Windows 11 on Arm, including Parallels on Apple silicon | `openmapvideo_1.0.0_arm64-setup.exe` |
-| Windows 11 on Intel or AMD x64 | `openmapvideo_1.0.0_x64-setup.exe` |
+| Mac with Apple silicon | `Open-Map-Video-macOS-arm64.dmg` |
+| Windows 11 on Arm, including Parallels on Apple silicon | `Open-Map-Video-Windows-arm64.exe` |
+| Windows 11 on Intel or AMD x64 | `Open-Map-Video-Windows-x64.exe` |
 
 On Mac, check **Apple menu → About This Mac → Chip**. On Windows, check **Settings → System → About → System type**. Use one installer per computer. The Windows builds share an installation folder. Intel Macs and 32-bit Windows are outside this release.
 
@@ -17,17 +17,17 @@ These builds have no verified publisher signature. The Mac executable has a loca
 In Terminal on macOS, from the folder containing both downloads, run
 
 ```sh
-shasum -a 256 "Open-Map-Video_1.0.0_aarch64.dmg"
+shasum -a 256 "Open-Map-Video-macOS-arm64.dmg"
 ```
 
 On Windows, open PowerShell in the download folder and run the command for your installer.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\openmapvideo_1.0.0_arm64-setup.exe
+Get-FileHash -Algorithm SHA256 .\Open-Map-Video-Windows-arm64.exe
 ```
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\openmapvideo_1.0.0_x64-setup.exe
+Get-FileHash -Algorithm SHA256 .\Open-Map-Video-Windows-x64.exe
 ```
 
 Compare all 64 hexadecimal characters with the entry for that file in `SHA256SUMS.txt`. Letter case does not matter. Stop if the values differ, the source is unfamiliar, or security software reports malware.

@@ -17,10 +17,10 @@ Open http://127.0.0.1:4173/. This mode requires the local v1.0.0 QA installers a
 
 1. Include `site/` and `scripts/build-site.py` in the GitHub checkout. Replace OWNER/REPO below with the actual repository.
 2. Run `python3 scripts/build-site.py --repository OWNER/REPO`. This only builds static files in `target/pages/`. It does not upload files or create a release.
-3. Resolve the release checklist before distribution. Verify that the v1.0.0 tag includes `THIRD_PARTY.md` and that the release assets match the following names. Generate checksums using the final filenames and binaries.
-   - `Open-Map-Video_1.0.0_aarch64.dmg`
-   - `openmapvideo_1.0.0_x64-setup.exe`
-   - `openmapvideo_1.0.0_arm64-setup.exe`
-   - `Open-Map-Video-1.0.0-encoder-sources.zip`
+3. Resolve the release checklist before distribution. Use these exact filenames for every release so the README and website buttons follow GitHub’s latest release. Rename the upload copies before generating checksums. Drafts and prereleases do not activate these links.
+   - `Open-Map-Video-macOS-arm64.dmg`
+   - `Open-Map-Video-Windows-x64.exe`
+   - `Open-Map-Video-Windows-arm64.exe`
+   - `Open-Map-Video-encoder-sources.zip`
    - `SHA256SUMS.txt`
 4. Once publication is authorized, check each release link and deploy only the contents of `target/pages/` to GitHub Pages. The source button opens the repository.

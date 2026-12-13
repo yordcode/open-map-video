@@ -29,7 +29,7 @@ For an audit of a Mac with the app installed, run `python3 scripts/audit-ui-maco
 
 ## Rebuild the encoder
 
-The release companion archive `Open-Map-Video-1.0.0-encoder-sources.zip` includes FFmpeg 9.1, libvpx, Opus, pkgconf, license notices and build settings. Verify its SHA-256 before extracting it. The same source tarballs are also in each installation's `ffmpeg-sources` directory. The app runs the encoder as a separate program.
+The release companion archive `Open-Map-Video-encoder-sources.zip` includes FFmpeg 9.1, libvpx, Opus, pkgconf, license notices and build settings. Verify its SHA-256 before extracting it. The same source tarballs are also in each installation's `ffmpeg-sources` directory. The app runs the encoder as a separate program.
 
 From the source repository on an Apple silicon build host, use Bash, make, tar, Perl and the Xcode Command Line Tools. For Windows cross-builds, also install [LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw/releases) with UCRT (the reference toolchain is 20261202). Set the paths below to the extracted directories.
 
