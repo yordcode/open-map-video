@@ -12,11 +12,7 @@
 
 Animate a journey, follow a river or show how a city grew. Open Map Video is a free desktop map editor for Apple silicon Macs and Windows 11. It runs locally without an account. The bundled atlas, route data and encoder let you work offline.
 
-**[Install on macOS or Windows](docs/INSTALL.md)** · [Editor guide](docs/EDITOR.md) · [Build from source](docs/BUILD.md) · [Release notes](CHANGELOG.md)
-
-Version 1.0 targets Apple silicon, Windows ARM64 and Windows x64. These builds have no verified publisher signature. Read the [download checks and security guidance](docs/INSTALL.md#verify-the-download) before installing.
-
-![Open Map Video showing routes across Asia, a selected photo card, its settings and the timeline.](site/editor.jpg)
+![Open Map Video showing routes across Asia, a selected photo card, its settings and the timeline.](site/editor.png)
 
 ## Make a map video
 
@@ -26,10 +22,6 @@ Version 1.0 targets Apple silicon, Windows ARM64 and Windows x64. These builds h
 4. Save an `.omv` project or a portable bundle. Export MP4, WebM or GIF.
 
 The project includes regional routes, roads and administrative boundaries for Myanmar and Thailand. You can also import GeoJSON, KML/KMZ, Shapefile, GPX and CSV data.
-
-## Online and offline maps
-
-Satellite starts with labels and country borders. Online tiles provide more detail. Without a connection, the editor uses available cached tiles, bundled NASA Blue Marble imagery and the regional atlas. High zoom levels lose detail offline. Search, routing and tile requests can reveal locations to the providers. See [online services and map behavior](docs/EDITOR.md) and [privacy and security](SECURITY.md).
 
 ## Credits
 
