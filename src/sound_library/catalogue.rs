@@ -1,0 +1,213 @@
+//! Version 1 sound recipes. Keep stable IDs and render parameters for reopening existing projects.
+
+use super::{Sound, synth::Voice::*};
+
+const fn s(
+    id: &'static str,
+    name: &'static str,
+    category: &'static str,
+    tags: &'static str,
+    milliseconds: u32,
+    voice: super::synth::Voice,
+) -> Sound {
+    Sound {
+        id,
+        name,
+        category,
+        tags,
+        milliseconds,
+        voice,
+    }
+}
+
+pub const CATEGORIES: &[&str] = &[
+    "Transitions",
+    "Interface",
+    "Chimes",
+    "Impacts",
+    "Weather",
+    "Water",
+    "Transport",
+    "Materials",
+    "Signals",
+    "Ambience",
+    "Footsteps",
+    "Doors",
+    "Paper",
+    "Cloth",
+    "Tools",
+    "Machines",
+    "Rail",
+    "Road",
+    "Aviation",
+    "Harbor",
+    "Wildlife",
+    "Wind",
+    "Geography",
+    "Navigation",
+    "Logos",
+    "Digital",
+];
+
+#[rustfmt::skip]
+pub const SOUNDS: &[Sound] = &[
+    s("map-swipe", "Map swipe", "Transitions", "quick move route swish", 400, Sweep(660., 155., 0.84, 0.7)),
+    s("soft-whoosh", "Soft whoosh", "Transitions", "gentle pan glide", 640, Sweep(380., 125., 0.93, 1.1)),
+    s("rise-whoosh", "Rising whoosh", "Transitions", "zoom lift build reveal", 820, Sweep(120., 625., 0.69, 2.0)),
+    s("air-cut", "Air cut", "Transitions", "fast swish edit snap", 220, Sweep(1220., 145., 0.88, 1.2)),
+    s("deep-sweep", "Deep sweep", "Transitions", "cinematic reveal low zoom", 1100, Sweep(65., 220., 0.40, 1.35)),
+    s("soft-toggle", "Soft toggle", "Interface", "click switch selection", 125, Strike(690., 1.54, 0.18, 52.)),
+    s("menu-click", "Menu click", "Interface", "ui button camera point", 95, Strike(920., 1.7, 0.38, 78.)),
+    s("bookmark-pop", "Bookmark pop", "Interface", "favorite marker pin", 240, Sweep(550., 210., 0.09, 0.34)),
+    s("confirm", "Confirm", "Interface", "success complete", 340, Melody(&[587.33, 783.99], 0.10, 15.)),
+    s("close-panel", "Close panel", "Interface", "cancel dismiss ui", 340, Melody(&[659.25, 440.0], 0.07, 18.)),
+    s("arrival-bell", "Arrival bell", "Chimes", "destination waypoint marker", 750, Strike(730., 2.76, 0.08, 7.5)),
+    s("glass-bell", "Glass bell", "Chimes", "bright ring sparkle", 615, Strike(1080., 2.08, 0.12, 11.)),
+    s("bronze-gong", "Bronze gong", "Chimes", "resonance percussion metallic", 1700, Strike(173., 2.31, 0.34, 3.2)),
+    s("temple-chime", "Temple chime", "Chimes", "soft bell three notes", 1220, Melody(&[392., 523.25, 659.25], 0.19, 7.)),
+    s("pattala-mallets", "Pattala-inspired mallets", "Chimes", "Myanmar Burmese bamboo xylophone ပတ္တလား", 650, Mallet(&[329.63, 392., 493.88, 440., 587.33], 0.105, 0.62, 22.)),
+    s("ranat-mallets", "Ranat-inspired mallets", "Chimes", "Thailand Thai wooden xylophone ระนาด", 820, Mallet(&[523.25, 622.25, 698.46, 830.61, 698.46, 523.25], 0.098, 0.90, 29.)),
+    s("sparkle", "Sparkle", "Chimes", "glint accent trail", 690, Melody(&[987.77, 1318.51, 1567.98, 1975.53], 0.046, 14.)),
+    s("soft-land", "Soft landing", "Impacts", "earth soil thud drop", 285, Strike(66., 1.30, 1.10, 24.)),
+    s("heavy-drop", "Heavy drop", "Impacts", "low stomp bass land", 585, Strike(43., 1.81, 0.80, 12.5)),
+    s("stone-hit", "Stone hit", "Impacts", "concrete knock construction", 385, Strike(103., 2.65, 1.24, 21.)),
+    s("plate-hit", "Metal plate hit", "Impacts", "clang construction", 805, Strike(281., 2.63, 0.59, 7.2)),
+    s("light-rain", "Light rain", "Weather", "droplets drizzle soft texture", 2200, Texture(42., 0.95, 1.3, 0.18)),
+    s("gust", "Wind gust", "Weather", "strong air blowing pass", 1450, Sweep(105., 79., 1.0, 0.7)),
+    s("thunder-roll", "Thunder roll", "Weather", "storm low rumble", 2600, Texture(31., 0.15, 1.6, 0.82)),
+    s("roof-rain", "Rain on roof", "Weather", "storm rain patter texture", 1850, Texture(94., 0.86, 13.2, 0.35)),
+    s("water-drop", "Water drop", "Water", "drip plip ripple splash", 175, Sweep(310., 1120., 0.11, 0.35)),
+    s("river-wash", "River wash", "Water", "stream moving water", 2320, Texture(74., 0.76, 2.7, 0.22)),
+    s("short-splash", "Short splash", "Water", "water dip splash shoreline", 420, Sweep(120., 355., 0.96, 0.34)),
+    s("shore-break", "Shore break", "Water", "waves tide beach coast", 2700, Texture(52., 0.81, 0.78, 0.68)),
+    s("train-rattle", "Rail rattle", "Transport", "railway carriage wheel track", 1510, Pulse(71., 6.8, 1.14)),
+    s("motor-idle", "Motor idle", "Transport", "vehicle tuk-tuk scooter engine", 1830, Pulse(62., 18.6, 0.71)),
+    s("boat-horn", "Boat horn", "Transport", "ferry river warning signal", 870, Pulse(146., 1.1, 0.23)),
+    s("motor-pass", "Motor pass", "Transport", "vehicle engine drive Doppler", 1150, Sweep(205., 83., 0.30, 1.05)),
+    s("bike-bell", "Bicycle bell", "Transport", "cycling ring street", 440, Strike(1190., 1.62, 0.08, 12.)),
+    s("wood-knock", "Wood knock", "Materials", "timber door tap", 235, Strike(193., 2.19, 0.62, 31.)),
+    s("paper-rustle", "Paper rustle", "Materials", "newspaper fold brush", 490, Sweep(465., 810., 0.99, 0.60)),
+    s("gravel-step", "Gravel footsteps", "Materials", "stones walking foley", 855, Pulse(136., 3.25, 1.22)),
+    s("metal-rattle", "Metal rattle", "Materials", "chain hardware foley", 700, Pulse(540., 9.05, 0.85)),
+    s("radio-ping", "Radio ping", "Signals", "short broadcast locator", 300, Pulse(970., 7.5, 0.26)),
+    s("radar-pulse", "Radar pulse", "Signals", "scanning sonar location", 800, Pulse(440., 3.6, 0.04)),
+    s("crossing-chime", "Crossing chime", "Signals", "walk pedestrian beep", 1020, Melody(&[830.61, 0., 830.61, 1108.73], 0.16, 15.)),
+    s("station-call", "Station call", "Signals", "announcement prelude train platform", 970, Melody(&[523.25, 392., 440., 523.25], 0.15, 8.5)),
+    s("room-hum", "Room hum", "Ambience", "quiet interior space interior tone", 2520, Texture(59., 0.25, 0.37, 0.28)),
+    s("forest-air", "Forest air", "Ambience", "outdoors trees leaves forest", 2820, Texture(78., 0.82, 3.1, 0.51)),
+    s("roadbed", "Road bed", "Ambience", "traffic distant city low", 2740, Texture(47., 0.52, 0.68, 0.55)),
+    s("night-insects", "Night insects", "Ambience", "rural night cricket outdoors", 1940, Pulse(1730., 4.1, 0.65)),
+
+    // Footsteps
+    s("steps-teak", "Steps on teak", "Footsteps", "wooden platform interior three heel steps", 1390, Foley(&[0., 0.44, 0.89], 153., 0.59, 23.)),
+    s("steps-concrete", "Steps on concrete", "Footsteps", "hard pavement street walk four steps", 1900, Foley(&[0., 0.41, 0.83, 1.25], 104., 0.96, 27.)),
+    s("steps-dry-leaves", "Steps in dry leaves", "Footsteps", "forest trail crunch ground", 1690, Foley(&[0., 0.37, 0.77, 1.19], 209., 1.49, 17.)),
+    s("steps-sand", "Steps on sand", "Footsteps", "beach coast soft brush", 1790, Foley(&[0., 0.49, 1.01], 62., 1.29, 17.)),
+    s("steps-boardwalk", "Boardwalk jog", "Footsteps", "rapid decking bridge pier", 1470, Foley(&[0., 0.21, 0.46, 0.69, 0.92], 128., 0.72, 24.)),
+    // Doors
+    s("latch", "Latch click", "Doors", "small handle lock catch", 155, Foley(&[0., 0.052], 591., 0.50, 62.)),
+    s("wooden-door-close", "Wooden door close", "Doors", "doorway shut wood weight", 410, Foley(&[0., 0.14], 91., 0.87, 20.)),
+    s("gate-creak", "Gate creak", "Doors", "hinge slow opening fence", 910, Call(&[0.02, 0.33], 271., 129., 0.49)),
+    s("sliding-door", "Sliding door", "Doors", "track glide stop panel", 540, Sweep(381., 248., 0.96, 0.82)),
+    s("metal-gate-close", "Metal gate close", "Doors", "lattice entrance shutter clang", 780, Foley(&[0., 0.12, 0.22, 0.34], 312., 0.86, 15.)),
+    // Paper
+    s("page-flip", "Page flip", "Paper", "book magazine newspaper turn", 265, Rustle(8.10, 13.4, 0.80, 0.84)),
+    s("paper-unfold", "Map unfolding", "Paper", "paper chart fold flutter unfold", 745, Rustle(5.7, 10.0, 0.79, 1.19)),
+    s("paper-tear", "Paper tear", "Paper", "short fibrous rip sheet", 334, Rustle(15.7, 27.4, 0.95, 1.28)),
+    s("letter-drop", "Letter on desk", "Paper", "envelope mail card paper", 330, Foley(&[0., 0.049], 205., 1.09, 39.)),
+    s("book-close", "Book closing", "Paper", "cover heavy library paper slap", 535, Foley(&[0., 0.105], 118., 0.95, 19.)),
+    // Cloth
+    s("sleeve-brush", "Sleeve brush", "Cloth", "light soft fabric movement", 275, Rustle(7.4, 16.7, 0.18, 0.84)),
+    s("canvas-snap", "Canvas snap", "Cloth", "tent awning fabric taut", 395, Foley(&[0.04, 0.10], 174., 1.25, 32.)),
+    s("flag-flutter", "Flag flutter", "Cloth", "breeze cloth repeated flapping", 1790, Rustle(4.08, 9.42, 0.44, 1.06)),
+    s("bag-zip", "Bag zipper", "Cloth", "fast jacket fastener travel", 660, Motor(122., 187., 1.31, 11.)),
+    s("sack-set-down", "Sack set down", "Cloth", "fabric bag grain weight", 515, Foley(&[0., 0.15, 0.21], 59., 1.34, 22.)),
+    // Tools
+    s("hand-hammer", "Hammer taps", "Tools", "wood workshop construction three taps", 1210, Foley(&[0., 0.32, 0.65], 184., 0.75, 20.)),
+    s("wrench-clink", "Wrench clink", "Tools", "mechanic hand tool steel metal", 440, Foley(&[0.01, 0.107], 652., 0.47, 29.)),
+    s("hand-saw", "Handsaw", "Tools", "woodworking back and forth cutting", 1320, Rustle(3.24, 17.35, 0.88, 1.46)),
+    s("shovel-scoop", "Shovel scoop", "Tools", "soil gardening spade scraping", 705, Rustle(3.4, 7.8, 0.41, 1.38)),
+    s("metal-file", "Metal file", "Tools", "workshop abrasive tool scrape", 560, Rustle(8.8, 23.0, 0.78, 1.55)),
+    // Machines
+    s("workshop-drill", "Workshop drill", "Machines", "electric rotating hand tool startup", 850, Motor(99., 391., 0.59, 4.6)),
+    s("workshop-fan", "Workshop fan", "Machines", "blades electric ventilation low hum", 2420, Motor(67., 83., 0.81, 0.9)),
+    s("belt-conveyor", "Belt conveyor", "Machines", "factory continuous motor clatter", 1740, Motor(49., 57., 1.22, 2.5)),
+    s("water-pump", "Water pump", "Machines", "utilities mechanical pump cycles", 1930, Motor(28., 36., 1.11, 3.15)),
+    s("mill-spinner", "Mill spinning up", "Machines", "industrial rotor machinery", 2300, Motor(28., 174., 0.99, 1.5)),
+    // Rail
+    s("rail-line-start", "Train departure", "Rail", "rail traction motor accelerating platform", 2120, Motor(49., 155., 0.75, 1.40)),
+    s("rail-brake", "Train braking", "Rail", "wheel flange friction and squeal", 1700, Call(&[0., 0.59], 660., 342., 1.09)),
+    s("track-joints", "Track joints", "Rail", "carriage rail rhythm underfoot", 1830, Foley(&[0., 0.29, 0.65, 0.95, 1.26], 91., 0.93, 19.)),
+    s("railway-horn", "Railway horn", "Rail", "train warning double horn", 1260, Chord(&[146.83, 196., 220.], 0.125, 0.94, 0.047)),
+    s("platform-buzzer", "Platform buzzer", "Rail", "rail station depart doors", 985, Pulse(702., 4.6, 0.36)),
+    // Road
+    s("tuk-tuk-start", "Tuk-tuk starting", "Road", "Thailand three-wheeler rickshaw motor", 1225, Motor(36., 118., 1.42, 4.3)),
+    s("scooter-coast", "Scooter coasting", "Road", "motorcycle pass urban road", 1450, Motor(165., 71., 0.95, 4.15)),
+    s("truck-climb", "Truck climbing", "Road", "heavy freight diesel road grade", 2170, Motor(36., 71., 1.31, 2.25)),
+    s("tire-wash", "Tires on wet road", "Road", "traffic rain vehicle spray", 2050, Rustle(1.85, 7.3, 0.51, 1.14)),
+    s("road-horn", "Road horn", "Road", "traffic short car signal", 540, Chord(&[347., 414.], 0.030, 3.75, 0.025)),
+    // Aviation
+    s("takeoff-roll", "Takeoff roll", "Aviation", "airport jet runway build motion", 2600, Motor(68., 202., 0.61, 0.94)),
+    s("jet-overhead", "Jet overhead", "Aviation", "airliner flight high flyby", 2400, Sweep(214., 135., 0.76, 1.35)),
+    s("small-propeller", "Small propeller aircraft", "Aviation", "airfield light airplane engine", 1990, Motor(44., 66., 1.27, 2.10)),
+    s("cabin-chime", "Cabin chime", "Aviation", "flight passenger seat belt tone", 685, Melody(&[523.25, 659.25], 0.19, 9.45)),
+    s("runway-wind", "Runway wind", "Aviation", "airfield breeze apron open space", 2215, Rustle(1.2, 3.94, 0.47, 1.04)),
+    // Harbor
+    s("long-tail-motor", "Long-tail boat motor", "Harbor", "Thailand river ferry outboard prop", 2190, Motor(44., 96., 1.23, 3.4)),
+    s("dock-creak", "Dock creak", "Harbor", "floating pier board rope harbor", 1450, Call(&[0.02, 0.49, 0.78], 137., 104., 0.56)),
+    s("buoy-bell", "Buoy bell", "Harbor", "harbor coastal navigation sea ring", 1600, Foley(&[0., 0.66], 470., 0.23, 6.4)),
+    s("quay-lap", "Water against quay", "Harbor", "waves harbor edge small ripples", 2230, Rustle(2.11, 4.4, 0.62, 0.94)),
+    s("ferry-departure", "Ferry departure signal", "Harbor", "passenger port boat horn", 1420, Chord(&[106., 141.5, 211.], 0.19, 0.82, 0.025)),
+    // Wildlife
+    s("forest-bird", "Forest bird calls", "Wildlife", "canopy nature short chirping", 1275, Call(&[0., 0.27, 0.64, 0.95], 1570., 2720., 0.18)),
+    s("dawn-bird", "Dawn bird phrase", "Wildlife", "morning outdoors birdsong", 1980, Call(&[0.07, 0.42, 0.55, 1.1, 1.42], 2440., 1430., 0.205)),
+    s("pond-frogs", "Pond frogs", "Wildlife", "wetland croaks dusk water habitat", 1970, Call(&[0.01, 0.32, 0.84, 1.25], 322., 182., 0.29)),
+    s("grass-crickets", "Grass crickets", "Wildlife", "night insects stereo field", 2440, Call(&[0.05, 0.46, 1.07, 1.58, 1.74], 4660., 4320., 0.168)),
+    s("wings-passing", "Wings passing", "Wildlife", "bird wingbeats movement", 900, Rustle(5.25, 8.1, 0.38, 1.39)),
+    // Wind
+    s("wind-in-palms", "Wind in palms", "Wind", "tropical treetops foliage breeze", 2690, Rustle(1.46, 3.45, 0.66, 1.23)),
+    s("wind-through-reeds", "Wind through reeds", "Wind", "grass river wetland sway", 2520, Rustle(1.81, 4.36, 0.74, 1.20)),
+    s("wind-on-ridge", "Wind on ridge", "Wind", "mountain exposed high windy pass", 2840, Rustle(0.78, 2.25, 0.28, 1.34)),
+    s("wind-in-valley", "Valley breeze", "Wind", "low airy distance forest rustle", 2590, Rustle(0.67, 3.15, 0.32, 0.78)),
+    s("window-draught", "Window draught", "Wind", "small aperture air whistle", 1065, Call(&[0.04, 0.25], 945., 755., 0.73)),
+    // Geography
+    s("cave-rope-drip", "Cavern drips", "Geography", "underground echo geology cave", 2200, Foley(&[0.13, 0.66, 1.22], 444., 0.58, 8.7)),
+    s("pebble-fall", "Pebbles falling", "Geography", "rocky slope shifting stones", 890, Foley(&[0.01, 0.10, 0.23, 0.43, 0.61], 246., 1.11, 32.)),
+    s("waterfall-base", "Waterfall base", "Geography", "falling water broad cascade", 3000, Rustle(2.55, 5.74, 0.57, 1.51)),
+    s("distant-earth-rumble", "Distant rumble", "Geography", "deep earth terrain texture low", 2400, Motor(26., 34., 0.77, 3.66)),
+    s("shore-pebbles", "Surf over pebbles", "Geography", "rocky coast small tide wash", 2280, Rustle(2.04, 8.79, 0.73, 1.29)),
+    // Navigation
+    s("map-pin-drop", "Map pin drop", "Navigation", "place marker landing selection", 330, Foley(&[0.025, 0.142], 520., 0.18, 28.)),
+    s("waypoint-added", "Waypoint added", "Navigation", "route progress location point", 415, Melody(&[440., 659.25, 783.99], 0.054, 18.)),
+    s("turn-approach", "Turn approach", "Navigation", "navigation cue left right direction", 510, Melody(&[698.46, 587.33], 0.125, 12.)),
+    s("route-complete", "Route complete", "Navigation", "destination travel arrival confirmed", 900, Melody(&[392., 493.88, 587.33, 783.99], 0.108, 8.75)),
+    s("gps-search", "GPS searching", "Navigation", "location waiting pulse acquire signal", 966, Pulse(842., 5.45, 0.13)),
+    // Logos
+    s("round-logo", "Round logo reveal", "Logos", "ident round warm sonic brand", 1050, Chord(&[174.61, 220., 261.63], 0.175, 1.48, 0.065)),
+    s("glass-ident", "Glass ident", "Logos", "bright logo intro refractive", 1230, Chord(&[293.66, 440., 554.37, 698.46], 0.105, 1.42, 0.046)),
+    s("line-ident", "Line reveal ident", "Logos", "motion lines quick logo", 790, Melody(&[659.25, 783.99, 1046.50], 0.065, 8.45)),
+    s("warm-swell", "Warm title swell", "Logos", "opening ambient logo soft sustained", 1950, Chord(&[130.81, 196., 261.63, 329.63], 0.58, 0.71, 0.017)),
+    s("closing-mark", "Closing mark", "Logos", "outro logo reverse notes", 1050, Melody(&[659.25, 523.25, 329.63], 0.146, 7.6)),
+    // Digital
+    s("pixel-cursor", "Pixel cursor", "Digital", "computer retro selection ui", 175, Pulse(1275., 12.05, 0.32)),
+    s("scanner-line", "Scanner line", "Digital", "digital scan sweep graphics", 745, Sweep(542., 2150., 0.17, 0.98)),
+    s("data-ticks", "Data ticks", "Digital", "digital progress data points", 728, Melody(&[1174.66, 1318.51, 1567.98, 1760.], 0.074, 19.)),
+    s("digital-stutter", "Digital stutter", "Digital", "glitch chopped effect edit", 550, Pulse(1117., 19.55, 0.66)),
+    s("signal-lock", "Signal lock", "Digital", "communication interface secure chime", 650, Chord(&[349.23, 466.16, 698.46], 0.048, 3.2, 0.083)),
+    // Ambience
+    s("market-room-tone", "Market room tone", "Ambience", "indoor stall covered market diffuse rustle", 2550, Rustle(1.51, 6.79, 0.46, 0.94)),
+    // Interface
+    s("dial-step", "Dial step", "Interface", "rotary small notch tactile", 115, Foley(&[0.015, 0.061], 612., 0.47, 86.)),
+    // Chimes
+    s("bamboo-chimes", "Bamboo chimes", "Chimes", "wood wind tinkling resonance", 1320, Foley(&[0., 0.17, 0.44, 0.82], 287., 0.19, 13.)),
+    // Impacts
+    s("muted-contact", "Muted contact", "Impacts", "soft object hit padded placement", 165, Foley(&[0.], 108., 0.61, 52.)),
+    // Weather
+    s("canopy-showers", "Showers in canopy", "Weather", "rain forest falling leaves", 2580, Rustle(4.31, 14.21, 0.89, 0.86)),
+    // Water
+    s("paddle-strokes", "Paddle strokes", "Water", "canoe kayak splashes", 1830, Foley(&[0., 0.47, 1.05], 80., 1.78, 8.7)),
+    // Materials
+    s("ceramic-touch", "Ceramic touch", "Materials", "pottery bowl light clink", 540, Foley(&[0., 0.118], 923., 0.19, 17.)),
+    // Signals
+    s("market-bell", "Market bell", "Signals", "shop entrance seller cue", 925, Foley(&[0.01, 0.29], 621., 0.45, 11.8)),
+];

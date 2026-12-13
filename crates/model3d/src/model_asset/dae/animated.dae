@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset><unit name="centimeter" meter="0.01"/><up_axis>Z_UP</up_axis></asset>
+  <library_geometries>
+    <geometry id="triangle"><mesh>
+      <source id="positions">
+        <float_array id="position-data" count="9">0 0 0 200 0 0 0 100 150</float_array>
+        <technique_common><accessor source="#position-data" count="3" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+      </source>
+      <vertices id="vertices"><input semantic="POSITION" source="#positions"/></vertices>
+      <triangles count="1"><input semantic="VERTEX" source="#vertices" offset="0"/><p>0 1 2</p></triangles>
+    </mesh></geometry>
+  </library_geometries>
+  <library_nodes>
+    <node id="wing"><translate sid="offset">100 0 0</translate><rotate sid="spin">0 0 1 0</rotate><instance_geometry url="#triangle"/></node>
+  </library_nodes>
+  <library_animations>
+    <animation id="translation">
+      <animation id="translation-x">
+        <source id="move-time"><float_array id="move-times" count="2">1 3</float_array><technique_common><accessor source="#move-times" count="2"/></technique_common></source>
+        <source id="move-value"><float_array id="move-values" count="4">99 200 99 600</float_array><technique_common><accessor source="#move-values" offset="1" stride="2" count="2"/></technique_common></source>
+        <sampler id="move"><input semantic="INPUT" source="#move-time"/><input semantic="OUTPUT" source="#move-value"/></sampler>
+        <channel source="#move" target="parent/panel/shift.X"/>
+      </animation>
+      <channel source="#unused" target="inactive/never.X"/>
+    </animation>
+    <animation id="rotation">
+      <source id="rotate-time"><float_array id="rotate-times" count="2">0 2</float_array><technique_common><accessor source="#rotate-times" count="2"/></technique_common></source>
+      <source id="rotate-value"><float_array id="rotate-values" count="2">0 360</float_array><technique_common><accessor source="#rotate-values" count="2"/></technique_common></source>
+      <sampler id="rotate"><input semantic="INPUT" source="#rotate-time"/><input semantic="OUTPUT" source="#rotate-value"/></sampler>
+      <channel source="#rotate" target="wing/spin.ANGLE"/>
+    </animation>
+    <animation id="matrix">
+      <source id="matrix-time"><float_array id="matrix-times" count="3">0 0.7 1</float_array><technique_common><accessor source="#matrix-times" count="3"/></technique_common></source>
+      <source id="matrix-value"><float_array id="matrix-values" count="48">1 0 0 -200 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 -400 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 -400 0 1 0 0 0 0 1 0 0 0 0 1</float_array><technique_common><accessor source="#matrix-values" count="3" stride="16"/></technique_common></source>
+      <source id="matrix-interpolation"><Name_array id="matrix-interpolations" count="3">STEP STEP STEP</Name_array><technique_common><accessor source="#matrix-interpolations" count="3"/></technique_common></source>
+      <sampler id="jump"><input semantic="INPUT" source="#matrix-time"/><input semantic="OUTPUT" source="#matrix-value"/><input semantic="INTERPOLATION" source="#matrix-interpolation"/></sampler>
+      <channel source="#jump" target="west/placement"/>
+    </animation>
+  </library_animations>
+  <library_animation_clips>
+    <animation_clip id="slide" name="Slide" start="1.5" end="2.5"><instance_animation url="#translation"/></animation_clip>
+    <animation_clip id="turn" name="Turn" start="0" end="2"><instance_animation url="#rotation"/></animation_clip>
+    <animation_clip id="hop" name="Hop" start="0" end="1"><instance_animation url="#matrix"/></animation_clip>
+  </library_animation_clips>
+  <library_visual_scenes>
+    <visual_scene id="inactive-scene"><node id="inactive"><translate sid="never">0 0 0</translate></node></visual_scene>
+    <visual_scene id="selected">
+      <node id="parent"><node sid="panel"><translate sid="shift">200 0 0</translate><instance_node url="#wing"/></node></node>
+      <node id="west"><matrix sid="placement">1 0 0 -200 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_node url="#wing"/></node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#selected"/></scene>
+</COLLADA>

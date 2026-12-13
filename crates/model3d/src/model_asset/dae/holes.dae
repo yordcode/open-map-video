@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset><unit name="meter" meter="1"/><up_axis>Y_UP</up_axis></asset>
+  <library_geometries>
+    <geometry id="facade" name="Facade"><mesh>
+      <source id="positions">
+        <float_array id="position-data" count="45">-4 0 0 4 0 0 4 6 0 -4 6 0 -3 1 0 -1 1 0 -1 3 0 -3 3 0 1 1 0 1 3 0 3 3 0 3 1 0 3 6.5 0 4 6.5 0 4 7.5 0</float_array>
+        <technique_common><accessor source="#position-data" count="15" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+      </source>
+      <source id="normals">
+        <float_array id="normal-data" count="6">0 0 1 0 0.6 0.8</float_array>
+        <technique_common><accessor source="#normal-data" count="2" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+      </source>
+      <source id="uvs">
+        <float_array id="uv-data" count="30">0 0 1 0 1 1 0 1 0.1 0.2 0.3 0.2 0.3 0.4 0.1 0.4 0.6 0.2 0.6 0.4 0.8 0.4 0.8 0.2 0 0 1 0 1 1</float_array>
+        <technique_common><accessor source="#uv-data" count="15" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common>
+      </source>
+      <vertices id="vertices"><input semantic="POSITION" source="#positions"/></vertices>
+      <polygons count="2">
+        <input semantic="VERTEX" source="#vertices" offset="0"/>
+        <input semantic="NORMAL" source="#normals" offset="1"/>
+        <input semantic="TEXCOORD" source="#uvs" offset="2" set="0"/>
+        <ph>
+          <p>0 0 0 1 0 1 2 0 2 3 0 3</p>
+          <h>4 1 7 5 1 6 6 1 5 7 1 4</h>
+          <h>8 0 8 9 0 9 10 0 10 11 0 11</h>
+        </ph>
+        <p>12 0 12 13 0 13 14 0 14</p>
+      </polygons>
+    </mesh></geometry>
+  </library_geometries>
+  <library_visual_scenes><visual_scene id="scene"><node id="wall"><instance_geometry url="#facade"/></node></visual_scene></library_visual_scenes>
+  <scene><instance_visual_scene url="#scene"/></scene>
+</COLLADA>

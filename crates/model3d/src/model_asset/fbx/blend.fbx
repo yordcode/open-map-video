@@ -1,0 +1,111 @@
+; FBX 7.4 blend fixture with signed in-between shapes and a second fixed channel.
+FBXHeaderExtension: {
+    FBXHeaderVersion: 1003
+    FBXVersion: 7400
+}
+GlobalSettings: {
+    Version: 1000
+    Properties70: {
+        P: "UpAxis", "int", "Integer", "",1
+        P: "UpAxisSign", "int", "Integer", "",1
+        P: "FrontAxis", "int", "Integer", "",2
+        P: "FrontAxisSign", "int", "Integer", "",-1
+        P: "CoordAxis", "int", "Integer", "",0
+        P: "CoordAxisSign", "int", "Integer", "",1
+        P: "UnitScaleFactor", "double", "Number", "",1
+    }
+}
+Objects: {
+    Geometry: 100, "Geometry::Panel", "Mesh" {
+        GeometryVersion: 124
+        Vertices: *12 { a: 0,0,0,200,0,0,200,150,50,0,150,50 }
+        PolygonVertexIndex: *6 { a: 0,1,-3,0,2,-4 }
+        LayerElementUV: 0 {
+            Version: 101
+            Name: "Seams"
+            MappingInformationType: "ByPolygonVertex"
+            ReferenceInformationType: "Direct"
+            UV: *12 { a: 0,0,1,0,1,1,0.1,0.1,0.9,0.9,0,1 }
+        }
+        Layer: 0 {
+            Version: 100
+            LayerElement: {
+                Type: "LayerElementUV"
+                TypedIndex: 0
+            }
+        }
+    }
+    Model: 202, "Model::Panel", "Mesh" { Version: 232 }
+    Model: 203, "Model::Panel instance", "Mesh" {
+        Version: 232
+        Properties70: { P: "Lcl Translation", "Lcl Translation", "", "A",-120,0,0 }
+    }
+    Geometry: 110, "Geometry::Pull", "Shape" {
+        Version: 100
+        Indexes: *2 { a: 1,2 }
+        Vertices: *6 { a: -120,0,0,-120,0,0 }
+    }
+    Geometry: 111, "Geometry::Half", "Shape" {
+        Version: 100
+        Indexes: *2 { a: 1,2 }
+        Vertices: *6 { a: 100,40,0,100,40,0 }
+    }
+    Geometry: 112, "Geometry::Full", "Shape" {
+        Version: 100
+        Indexes: *2 { a: 1,2 }
+        Vertices: *6 { a: 170,0,40,170,0,40 }
+        Normals: *6 { a: -0.2,0,0,-0.2,0,0 }
+    }
+    Geometry: 113, "Geometry::Lift", "Shape" {
+        Version: 100
+        Indexes: *1 { a: 3 }
+        Vertices: *3 { a: 0,80,0 }
+    }
+    Deformer: 300, "Deformer::Shapes", "BlendShape" { Version: 100 }
+    Deformer: 301, "SubDeformer::Stretch", "BlendShapeChannel" {
+        Version: 100
+        DeformPercent: 20
+        FullWeights: *3 { a: -50,35,100 }
+    }
+    Deformer: 302, "SubDeformer::Fixed", "BlendShapeChannel" {
+        Version: 100
+        DeformPercent: 25
+        FullWeights: *1 { a: 100 }
+    }
+    AnimationStack: 400, "AnimStack::Stretch", "" {
+        Properties70: {
+            P: "LocalStart", "KTime", "Time", "",0
+            P: "LocalStop", "KTime", "Time", "",92372316000
+        }
+    }
+    AnimationLayer: 401, "AnimLayer::Shapes", "" { }
+    AnimationCurveNode: 410, "AnimCurveNode::DeformPercent", "" {
+        Properties70: { P: "d|DeformPercent", "Number", "", "A",20 }
+    }
+    AnimationCurve: 411, "AnimCurve::Stretch", "" {
+        Default: 20
+        KeyVer: 4008
+        KeyTime: *2 { a: 0,92372316000 }
+        KeyValueFloat: *2 { a: -50,125 }
+        KeyAttrFlags: *1 { a: 4 }
+        KeyAttrDataFloat: *4 { a: 0,0,0,0 }
+        KeyAttrRefCount: *1 { a: 2 }
+    }
+}
+Connections: {
+    C: "OO",202,0
+    C: "OO",203,0
+    C: "OO",100,202
+    C: "OO",100,203
+    C: "OO",300,100
+    C: "OO",301,300
+    C: "OO",302,300
+    C: "OO",110,301
+    C: "OO",111,301
+    C: "OO",112,301
+    C: "OO",113,302
+    C: "OO",401,400
+    C: "OP",410,301,"DeformPercent"
+    C: "OO",410,401
+    C: "OP",411,410,"d|DeformPercent"
+}

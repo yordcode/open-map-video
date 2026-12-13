@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 860" fill="none" stroke="#8671df" stroke-opacity=".21">
+<defs><path id="c" d="M-270 -70C-282 -210 -247 -359 -110 -313S-22 -228 77 -220S268 -196 242 -48S112 25 135 163S18 362 -54 264S-71 185 -199 162S-260 36 -270 -70Z"/></defs>
+<use href="#c" transform="translate(250 415) rotate(-10) scale(0.190)"/>
+<use href="#c" transform="translate(253 417) rotate(-9) scale(0.253)"/>
+<use href="#c" transform="translate(256 419) rotate(-8) scale(0.316)"/>
+<use href="#c" transform="translate(259 421) rotate(-7) scale(0.379)"/>
+<use href="#c" transform="translate(262 423) rotate(-6) scale(0.442)"/>
+<use href="#c" transform="translate(265 425) rotate(-5) scale(0.505)"/>
+<use href="#c" transform="translate(268 427) rotate(-4) scale(0.568)"/>
+<use href="#c" transform="translate(271 429) rotate(-3) scale(0.631)"/>
+<use href="#c" transform="translate(274 431) rotate(-2) scale(0.694)"/>
+<use href="#c" transform="translate(277 433) rotate(-1) scale(0.757)"/>
+<use href="#c" transform="translate(280 435) rotate(0) scale(0.820)"/>
+<use href="#c" transform="translate(283 437) rotate(1) scale(0.883)"/>
+<use href="#c" transform="translate(286 439) rotate(2) scale(0.946)"/>
+<use href="#c" transform="translate(289 441) rotate(3) scale(1.009)"/>
+<use href="#c" transform="translate(292 443) rotate(4) scale(1.072)"/>
+<use href="#c" transform="translate(295 445) rotate(5) scale(1.135)"/>
+<use href="#c" transform="translate(298 447) rotate(6) scale(1.198)"/>
+<use href="#c" transform="translate(301 449) rotate(7) scale(1.261)"/>
+<use href="#c" transform="translate(304 451) rotate(8) scale(1.324)"/>
+<use href="#c" transform="translate(307 453) rotate(9) scale(1.387)"/>
+<use href="#c" transform="translate(310 455) rotate(10) scale(1.450)"/>
+<use href="#c" transform="translate(313 457) rotate(11) scale(1.513)"/>
+<use href="#c" transform="translate(316 459) rotate(12) scale(1.576)"/>
+<use href="#c" transform="translate(319 461) rotate(13) scale(1.639)"/>
+</svg>

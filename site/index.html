@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Open Map Video — Animated maps for Mac and Windows</title>
+  <meta name="description" content="Draw routes, animate maps and export videos on macOS and Windows. Free, open source and usable offline.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="win" viewBox="0 0 24 24"><path d="M2 4.8 10.6 3.6v7.6H2Zm10.1-1.4L22 2v9.2h-9.9ZM2 12.7h8.6v7.7L2 19.2Zm10.1 0H22V22l-9.9-1.4Z"/></symbol>
+    <symbol id="mac" viewBox="0 0 24 24"><path d="M17.3 1c.1 1.3-.4 2.5-1.2 3.4-.9 1-2.1 1.6-3.3 1.5-.1-1.2.4-2.5 1.2-3.3.8-.9 2.2-1.6 3.3-1.6Zm3.8 15.9c-.5 1.5-1.2 2.7-2.1 3.9-1 1.4-2 2.2-3.4 2.1-1.2 0-1.7-.8-3.5-.8-1.6 0-2.4.8-3.6.8-1.4.1-2.5-1.1-3.4-2.3C2.4 17 1 11.1 3.9 7.9a5.7 5.7 0 0 1 4.4-2c1.4 0 2.7.9 3.6.9 1 0 2.6-1.1 4.3-1 1.9.1 3.5.9 4.4 2.3-3.9 2.4-3.6 7 .5 8.8Z"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="./index.html"><img src="icon.png" width="43" height="43" alt="">Open Map Video</a>
+    <nav aria-label="Page"><a href="#install">Install</a><a href="#credits">Credits</a><a class="source" href="downloads/Open-Map-Video-1.0.0-source.zip">Source code <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="version">Version 1.0.0 <span>Free &amp; open source</span></div>
+      <h1 id="headline">Make maps <em>move.</em></h1>
+      <p>Draw a route, add places and animate the camera. <br>Export your map as a video, even offline.</p>
+      <div class="downloads" role="group" aria-label="Download Open Map Video">
+        <a href="downloads/Open-Map-Video_1.0.0_aarch64.dmg" download aria-label="Download for macOS for Apple silicon">
+          <svg aria-hidden="true"><use href="#mac"/></svg><span>macOS<small>Apple silicon | DMG</small></span>
+        </a>
+        <a href="downloads/openmapvideo_1.0.0_x64-setup.exe" download aria-label="Download for Windows x64">
+          <svg aria-hidden="true"><use href="#win"/></svg><span>Windows x64<small>Intel or AMD | EXE</small></span>
+        </a>
+        <a href="downloads/openmapvideo_1.0.0_arm64-setup.exe" download aria-label="Download for Windows ARM64">
+          <svg aria-hidden="true"><use href="#win"/></svg><span>Windows ARM64<small>Arm processors | EXE</small></span>
+        </a>
+      </div>
+      <p class="notice">Unsigned builds <a href="#install">Installation help</a> <a href="downloads/SHA256SUMS.txt">Checksums</a></p>
+    </section>
+    <figure>
+      <a href="editor.jpg" aria-label="Open the full-size editor screenshot"><img src="editor.jpg" width="2800" height="1864" alt="Open Map Video showing routes across Asia, a selected photo card, its settings and the timeline."></a>
+    </figure>
+    <div class="info">
+      <section id="install">
+        <h2>Installation</h2>
+        <p>Compare your download with the <a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a>. These builds have no verified publisher signature. Only proceed if you trust the source.</p>
+        <details><summary>macOS on Apple silicon</summary>
+          <p>Open the DMG, drag Open Map Video to Applications, then eject the disk image. Launch the app from Applications. This build is not notarized. If macOS cannot verify the developer, review <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> before proceeding.</p>
+        </details>
+        <details><summary>Windows 11</summary>
+          <p>Check Settings → System → About → System type. Choose x64 for Intel or AMD, or ARM64 for Windows on Arm. Open the EXE, choose the installation folder, then select Install and Finish. If Windows blocks setup, leave protection enabled and review <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft’s guidance</a>.</p>
+        </details>
+      </section>
+      <section id="credits">
+        <h2>Credits</h2>
+        <p>Created by <a href="https://yord.dev">Yord</a>. The editor is MIT licensed. Map data, imagery and third-party tools have their own terms.</p>
+        <p><strong>Esri World Imagery</strong> — Esri, Vantor, Earthstar Geographics, and the GIS User Community.</p>
+        <p><strong>Esri Canvas and reference layers</strong> — Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community.</p>
+        <p>Offline imagery by NASA Earth Observatory. Additional data from Natural Earth, Mapzen, OpenFreeMap, OpenMapTiles and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.</p>
+        <p>Video encoding by <a href="https://ffmpeg.org/">FFmpeg</a> (LGPL 2.1 or later). <a href="downloads/Open-Map-Video-1.0.0-encoder-sources.zip">Encoder source</a> | <a href="THIRD_PARTY.md">Full credits</a></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

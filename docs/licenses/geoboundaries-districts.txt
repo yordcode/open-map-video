@@ -1,0 +1,15 @@
+Bundled district boundaries
+
+Myanmar districts now come from the app's own map files: see myanmar-boundaries.txt.
+
+Thailand ADM2 (2019), 928 polygon features
+Creator and source: Royal Thai Survey Department, OCHA ROAP
+Distributed by geoBoundaries (THA-ADM2-78962969)
+License: Creative Commons Attribution 3.0 Intergovernmental Organisations
+https://creativecommons.org/licenses/by/3.0/igo/
+Dataset: https://data.humdata.org/dataset/thailand-administrative-boundaries
+Snapshot: https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/THA/ADM2/geoBoundaries-THA-ADM2_simplified.geojson
+Raw GeoJSON SHA-256: e17e8724755bc856a6e1528e3034258168361a9af0152257c5c98846c899fb27
+
+Open Map Video gzip-compresses the publisher's simplified GeoJSON without
+changing coordinates, names or feature properties.

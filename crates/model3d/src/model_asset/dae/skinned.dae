@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset><unit name="centimeter" meter="0.01"/><up_axis>Y_UP</up_axis></asset>
+  <library_geometries>
+    <geometry id="panel"><mesh>
+      <source id="positions">
+        <float_array id="position-data" count="12">0 0 0 200 0 0 200 130 50 0 130 50</float_array>
+        <technique_common><accessor source="#position-data" count="4" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+      </source>
+      <source id="uvs">
+        <float_array id="uv-data" count="12">0 0 1 0 1 1 0.1 0.1 0.9 0.9 0 1</float_array>
+        <technique_common><accessor source="#uv-data" count="6" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common>
+      </source>
+      <vertices id="vertices"><input semantic="POSITION" source="#positions"/></vertices>
+      <triangles count="2"><input semantic="VERTEX" source="#vertices" offset="0"/><input semantic="TEXCOORD" source="#uvs" offset="1" set="0"/><p>0 0 1 1 2 2 0 3 2 4 3 5</p></triangles>
+    </mesh></geometry>
+  </library_geometries>
+  <library_controllers>
+    <controller id="panel-skin"><skin source="#panel">
+      <bind_shape_matrix>1 0 0 20  0 1 0 10  0 0 1 0  0 0 0 1</bind_shape_matrix>
+      <source id="joints">
+        <Name_array id="joint-data" count="2">Base Base/Tip</Name_array>
+        <technique_common><accessor source="#joint-data" count="2"><param name="JOINT" type="Name"/></accessor></technique_common>
+      </source>
+      <source id="binds">
+        <float_array id="bind-data" count="32">
+          1 0 0 -40  0 1 0 0  0 0 1 0  0 0 0 1
+          1 0 0 -140  0 1 0 0  0 0 1 0  0 0 0 1
+        </float_array>
+        <technique_common><accessor source="#bind-data" count="2" stride="16"><param name="TRANSFORM" type="float4x4"/></accessor></technique_common>
+      </source>
+      <source id="weights">
+        <float_array id="weight-data" count="6">99 1 99 0.2 99 0.3</float_array>
+        <technique_common><accessor source="#weight-data" count="3" offset="1" stride="2"><param name="WEIGHT" type="float"/></accessor></technique_common>
+      </source>
+      <source id="weight-joints">
+        <Name_array id="weight-joint-data" count="2">Base/Tip Base</Name_array>
+        <technique_common><accessor source="#weight-joint-data" count="2"><param name="JOINT" type="Name"/></accessor></technique_common>
+      </source>
+      <joints><input semantic="JOINT" source="#joints"/><input semantic="INV_BIND_MATRIX" source="#binds"/></joints>
+      <vertex_weights count="4">
+        <input semantic="WEIGHT" source="#weights" offset="0"/>
+        <input semantic="JOINT" source="#weight-joints" offset="1"/>
+        <vcount>1 3 1 1</vcount>
+        <v>0 1  1 1 2 0 2 0  0 0  0 -1</v>
+      </vertex_weights>
+    </skin></controller>
+  </library_controllers>
+  <library_nodes>
+    <node id="rig" sid="Rig"><translate>1700 0 0</translate>
+      <node id="base" sid="Base" type="JOINT"><translate>40 0 0</translate>
+        <node id="tip" sid="Tip" type="JOINT"><translate>100 0 0</translate><rotate sid="bend">0 0 1 0</rotate></node>
+      </node>
+    </node>
+  </library_nodes>
+  <library_animations>
+    <animation id="skin-motion">
+      <source id="time"><float_array id="time-data" count="2">0 2</float_array><technique_common><accessor source="#time-data" count="2"/></technique_common></source>
+      <source id="angle"><float_array id="angle-data" count="2">0 90</float_array><technique_common><accessor source="#angle-data" count="2"/></technique_common></source>
+      <sampler id="bend-sampler"><input semantic="INPUT" source="#time"/><input semantic="OUTPUT" source="#angle"/></sampler>
+      <channel source="#bend-sampler" target="tip/bend.ANGLE"/>
+    </animation>
+  </library_animations>
+  <library_animation_clips>
+    <animation_clip id="bend-clip" name="Bend" start="0" end="2"><instance_animation url="#skin-motion"/></animation_clip>
+  </library_animation_clips>
+  <library_visual_scenes>
+    <visual_scene id="unused"><node id="unused-rig"><node sid="Base"><node sid="Tip"/></node></node></visual_scene>
+    <visual_scene id="selected">
+      <node id="actor-a"><translate>80 0 0</translate><instance_node url="#rig"/>
+        <instance_controller url="#panel-skin"><skeleton>#rig</skeleton></instance_controller>
+      </node>
+      <node id="actor-b"><translate>-140 0 0</translate><instance_node url="#rig"/>
+        <instance_controller url="#panel-skin"><skeleton>#rig</skeleton></instance_controller>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#selected"/></scene>
+</COLLADA>

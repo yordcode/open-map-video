@@ -1,0 +1,7 @@
+Country outlines
+
+File: assets/regional-countries.json.gz (197 countries, each country's largest polygon only),
+built by scripts/build-boundaries.py from the owner's own map files ("Countries" folder).
+
+Source: made by the Open Map Video author for this app.
+Licence: MIT, the same as the app (see open-map-video.txt).

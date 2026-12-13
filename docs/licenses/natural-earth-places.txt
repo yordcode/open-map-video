@@ -1,0 +1,16 @@
+Natural Earth 1:10m Populated Places, v5.1.2
+Public domain
+https://www.naturalearthdata.com/about/terms-of-use/
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/
+
+Open Map Video ships an extract of the Myanmar (MM) and Thailand (TH) records.
+The extract keeps place names, coordinates, alternate names, and population
+for search ordering. Open Map Video adds selected Burmese and Thai aliases.
+
+The offline boundary extract uses Natural Earth v5.1.2 1:10m Admin 0 countries
+and Admin 1 states and provinces. Only Myanmar and Thailand are included.
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/
+
+The bundled atlas also uses Natural Earth v5.1.2 1:50m physical land, lakes,
+and river centerlines. Geometry is stored without place or administrative names.
+https://www.naturalearthdata.com/downloads/50m-physical-vectors/

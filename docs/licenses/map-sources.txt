@@ -1,0 +1,38 @@
+Map data and imagery retain their own terms, separate from the editor's MIT license.
+
+Satellite
+Esri World Imagery
+Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community
+https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer
+https://www.esri.com/en-us/legal/terms/full-master-agreement
+
+Offline global imagery
+NASA Earth Observatory, Blue Marble Next Generation, January 2004,
+with topography and bathymetry. Public domain. Reprojected at runtime.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/january/world.topo.bathy.200401.3x5400x2700.jpg
+
+Bundled world place names, province lines and major roads
+Natural Earth 10m Admin 1 lines and Roads (public domain).
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/
+Natural Earth, populated places (10m) and countries (110m), public domain.
+https://www.naturalearthdata.com/about/terms-of-use/
+
+Streets, Detailed and Waterways
+OpenFreeMap | © OpenMapTiles | Data from OpenStreetMap contributors (ODbL)
+https://openfreemap.org/tos/
+https://openmaptiles.org/
+https://www.openstreetmap.org/copyright
+
+Esri Canvas and reference layers
+Source: Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community.
+https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer
+https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer
+https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer
+https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer
+https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer
+https://doc.esri.com/en/arcgis-online/latest/reference/static-maps.html
+
+Terrain
+Mapzen terrain tiles, including USGS SRTM/GMTED and NOAA ETOPO1.
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md

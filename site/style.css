@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light dark;
+  --button: #000;
+  --label: #fff;
+  --link: #005ec8;
+  --hover: #003e93;
+  --glow: #e3deff;
+  --ink: #191931;
+  --muted: #595975;
+  --indigo: #5140c9;
+  --edge: #deddee;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: #fbfaff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    background: #101015;
+    --ink: #f6f6fa;
+    --muted: #c0c0ce;
+    --indigo: #b5abff;
+    --edge: #40404c;
+    --button: #fff;
+    --label: #000;
+    --link: #72baff;
+    --hover: #add9ff;
+    --glow: #25223c;
+  }
+  main::before, main::after { filter: brightness(.55) }
+  main figure { background: #23232b; border-color: var(--edge); box-shadow: 0 24px 64px #0005 }
+}
+* { box-sizing: border-box }
+body { margin: 0; background: radial-gradient(ellipse 80% 38% at 50% 40%, var(--glow) 0, transparent 95%); }
+a { color: var(--link); text-decoration: none }
+a:hover { color: var(--hover) }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 5px; border-radius: 5px }
+.symbols { position: absolute; width: 0; height: 0 }
+header, .brand, nav, .downloads, .downloads a, .notice { display: flex; align-items: center }
+header { max-width: 1220px; margin: auto; padding: 23px 40px; justify-content: space-between }
+
+.brand { color: var(--ink); gap: 9px; font-size: 20px; font-weight: 680; letter-spacing: -.7px }
+nav { gap: 30px; font-size: 14px; font-weight: 550 }
+nav a { padding: 12px 0 }
+.source { padding: 11px 17px; border: 1px solid var(--edge); border-radius: 30px }
+.source span { margin-left: 3px; font-size: 16px }
+.source:hover { border-color: #b7afeb }
+main { isolation: isolate; position: relative; overflow: hidden }
+main::before, main::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: min(53vw, 940px); height: 780px;
+  background: url(contours.svg) center / 100% auto no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 68%, transparent);
+}
+main::before { left: -23%; top: -42px }
+main::after { right: -23%; top: -106px; transform: rotate(177deg) }
+.hero { text-align: center; padding: clamp(32px, 4vw, 68px) 20px 0 }
+.version { color: var(--indigo); font-weight: 600; font-size: 14px }
+.version span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 10px 3px 7px; border-radius: 50%; background: #aaa0ed }
+h1 { margin: 18px 0; font-size: clamp(48px, 7.3vw, 100px); letter-spacing: -.038em; word-spacing: .035em; line-height: 1.06; font-weight: 710 }
+em { font-style: normal; color: var(--indigo) }
+.hero p { color: var(--muted); font-size: clamp(17px,1.6vw,21px); line-height: 1.48; margin: 0; letter-spacing: -.025em }
+.downloads { justify-content: center; gap: 12px; margin: 32px auto 0; max-width: 710px }
+.downloads a {
+  flex: 1; background: var(--button); color: var(--label); padding: 16px 17px;
+  gap: 14px; border-radius: 12px; justify-content: center; text-align: left;
+  font-size: 16px; font-weight: 600; letter-spacing: -.02em;
+}
+.downloads a:hover { opacity: .84 }
+.downloads svg { fill: currentColor; width: 25px; height: 25px; flex-shrink: 0 }
+small { display: block; margin-top: 4px; font-weight: 400; font-size: 12.5px; opacity: .8; letter-spacing: 0 }
+.hero .notice { margin-top: 16px; font-size: 13px; justify-content: center; gap: 16px; letter-spacing: 0 }
+figure { margin: 46px auto 0; width: min(86%, 1110px); padding: 8px; border-radius: 23px; background: #ffffffa6; border: 1px solid white; box-shadow: 0 35px 75px -32px #34287566,0 5px 20px #3d327811 }
+figure a, figure img { display: block; width: 100%; height: auto; border-radius: 15px }
+.info { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; margin: 85px auto 0; padding: 0 28px 52px; max-width: 1060px; color: var(--muted); font-size: 15px; line-height: 1.6 }
+.info section { scroll-margin-top: 20px }
+h2 { font-size: 27px; color: var(--ink); letter-spacing: -.04em; margin: 0 }
+.info p { margin: 12px 0 }
+details { border-bottom: 1px solid var(--edge) }
+summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 15px 0 }
+summary:hover, summary::marker { color: var(--indigo) }
+@media(max-width: 790px) {
+  header { padding: 17px 22px }
+  .downloads { max-width: 344px; flex-direction: column; align-items: stretch; gap: 9px; margin-top: 24px }
+  .downloads a { padding: 12px 18px }
+  .hero { padding-top: 30px }
+  .hero p { max-width: 390px; margin: auto }
+  .hero br { display: none }
+  .info { grid-template-columns: 1fr; gap: 34px; margin-top: 55px }
+  figure { width: 94%; margin-top: 30px; border-radius: 13px; padding: 4px }
+  figure img { border-radius: 9px }
+  nav { gap: 16px }
+  main::before,main::after { width: 430px; opacity: .6; top: 0 }
+  main::before { left: -330px }
+  main::after { right: -330px }
+}
+@media(max-width: 560px) {
+  header { padding: 12px 15px }
+  .brand { font-size: 17px; gap: 4px }
+  .brand img { width: 36px; height: 36px }
+  nav a:not(.source) { display: none }
+  .source { font-size: 13px; padding: 11px 12px }
+  h1 { font-size: clamp(44px, 12vw, 64px); max-width: 6em; margin: 16px auto }
+  .hero .notice { font-size: 12px; gap: 11px; flex-wrap: wrap }
+  .hero p { max-width: 315px; text-wrap: balance }
+  .version { font-size: 13px }
+}

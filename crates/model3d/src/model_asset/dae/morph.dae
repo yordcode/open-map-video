@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset><unit name="centimeter" meter="0.01"/><up_axis>Y_UP</up_axis></asset>
+  <library_geometries>
+    <geometry id="panel"><mesh>
+      <source id="positions">
+        <float_array id="position-data" count="12">0 0 0 200 0 0 200 130 50 0 130 50</float_array>
+        <technique_common><accessor source="#position-data" count="4" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+      </source>
+      <source id="uvs">
+        <float_array id="uv-data" count="12">0 0 1 0 1 1 0.1 0.1 0.9 0.9 0 1</float_array>
+        <technique_common><accessor source="#uv-data" count="6" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common>
+      </source>
+      <vertices id="vertices"><input semantic="POSITION" source="#positions"/></vertices>
+      <triangles count="2"><input semantic="VERTEX" source="#vertices" offset="0"/><input semantic="TEXCOORD" source="#uvs" offset="1" set="0"/><p>0 0 1 1 2 2 0 3 2 4 3 5</p></triangles>
+    </mesh></geometry>
+    <geometry id="wide"><mesh>
+      <source id="wide-points">
+        <float_array id="wide-data" count="12">0 0 0 320 0 0 320 150 50 0 130 50</float_array>
+        <technique_common><accessor source="#wide-data" count="4" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+      </source>
+      <vertices id="wide-vertices"><input semantic="POSITION" source="#wide-points"/></vertices>
+    </mesh></geometry>
+    <geometry id="lift"><mesh>
+      <source id="lift-points">
+        <float_array id="lift-data" count="12">0 0 20 200 0 30 200 210 110 0 120 60</float_array>
+        <technique_common><accessor source="#lift-data" count="4" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+      </source>
+      <vertices id="lift-vertices"><input semantic="POSITION" source="#lift-points"/></vertices>
+    </mesh></geometry>
+  </library_geometries>
+  <library_controllers>
+    <controller id="panel-morph"><morph source="#panel" method="NORMALIZED">
+      <source id="shape-names">
+        <IDREF_array id="shape-name-data" count="2">wide lift</IDREF_array>
+        <technique_common><accessor source="#shape-name-data" count="2"><param name="MORPH_TARGET" type="IDREF"/></accessor></technique_common>
+      </source>
+      <source id="shape-weights">
+        <float_array id="shape-weight-values" count="4">99 0.35 99 0.25</float_array>
+        <technique_common><accessor source="#shape-weight-values" count="2" offset="1" stride="2"><param name="MORPH_WEIGHT" type="float"/></accessor></technique_common>
+      </source>
+      <targets><input semantic="MORPH_TARGET" source="#shape-names"/><input semantic="MORPH_WEIGHT" source="#shape-weights"/></targets>
+    </morph></controller>
+  </library_controllers>
+  <library_animations>
+    <animation id="morph-motion">
+      <source id="morph-time"><float_array id="morph-time-data" count="2">0 2</float_array><technique_common><accessor source="morph-time-data" count="2"/></technique_common></source>
+      <source id="morph-wide"><float_array id="morph-wide-data" count="2">0.2 0.8</float_array><technique_common><accessor source="#morph-wide-data" count="2"/></technique_common></source>
+      <source id="morph-lift-time"><float_array id="morph-lift-time-data" count="3">0 1 2</float_array><technique_common><accessor source="#morph-lift-time-data" count="3"/></technique_common></source>
+      <source id="morph-lift"><float_array id="morph-lift-data" count="3">0.1 -0.25 -0.25</float_array><technique_common><accessor source="#morph-lift-data" count="3"/></technique_common></source>
+      <source id="morph-lift-interpolation"><Name_array id="morph-lift-curves" count="3">STEP STEP STEP</Name_array><technique_common><accessor source="#morph-lift-curves" count="3"/></technique_common></source>
+      <sampler id="morph-wide-sampler"><input semantic="INPUT" source="#morph-time"/><input semantic="OUTPUT" source="#morph-wide"/></sampler>
+      <sampler id="morph-lift-sampler"><input semantic="INPUT" source="#morph-lift-time"/><input semantic="OUTPUT" source="#morph-lift"/><input semantic="INTERPOLATION" source="#morph-lift-interpolation"/></sampler>
+      <channel source="#morph-wide-sampler" target="shape-weights(0)"/>
+      <channel source="#morph-lift-sampler" target="shape-weight-values(3)"/>
+    </animation>
+  </library_animations>
+  <library_animation_clips>
+    <animation_clip id="shape-clip" name="Stretch" start="0" end="2"><instance_animation url="#morph-motion"/></animation_clip>
+  </library_animation_clips>
+  <library_visual_scenes>
+    <visual_scene id="selected">
+      <node id="actor-a"><translate>80 0 0</translate><instance_controller url="#panel-morph"/></node>
+      <node id="actor-b"><translate>-140 0 0</translate><instance_controller url="#panel-morph"/></node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#selected"/></scene>
+</COLLADA>

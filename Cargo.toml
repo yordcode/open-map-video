@@ -1,0 +1,69 @@
+[package]
+name = "openmapvideo"
+version = "1.0.0"
+license = "MIT"
+edition = "2024"
+exclude = ["spike"]
+
+[dependencies]
+openmapvideo-model3d = { path = "crates/model3d" }
+ab_glyph = "0.2.32"
+anyhow = "1.0.104"
+base64 = "0.23.1"
+dirs = "7.0.0"
+earcutr = "0.5.0"
+egui = { version = "0.37.0", default-features = false, features = ["monochrome_emoji_fonts"] }
+eframe = { version = "0.37.0", features = ["wgpu"] }
+geojson = "1.0.0"
+glam = "0.34.3"
+gpx = "0.10.0"
+image = "0.25.10"
+reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "rustls"] }
+rfd = "0.18.0"
+serde = { version = "1.0.229", features = ["derive", "rc"] }
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+sha2 = "0.11.1"
+rodio = { version = "0.23.0", default-features = false, features = ["playback"] }
+kml = { version = "0.15.0", features = ["geo-types"] }
+shapefile = { version = "0.9.0", features = ["geo-types"] }
+csv = "1.4.0"
+zip = "9.7.0"
+sevenz-rust2 = { version = "0.27.0", default-features = false }
+rars = { version = "0.13.2", default-features = false }
+geo-types = "0.7.20"
+resvg = { version = "0.50.0", default-features = false }
+fontdb = { version = "0.24.0", default-features = false, features = ["std", "fs", "memmap"] }
+prost = { version = "0.14", default-features = false, features = ["derive"] }
+flate2 = "1.1.11"
+bytemuck = "1.25.2"
+tempfile = "3.27.0"
+unicode-segmentation = "1.13"
+i_overlay = { version = "9.2.1", default-features = false }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.5"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["NSArray", "NSData", "NSDictionary", "NSError", "NSString", "NSNotification", "NSURL"] }
+objc2-core-video = { version = "0.3.2", default-features = false, features = ["CVBase", "CVBuffer", "CVImageBuffer", "CVPixelBuffer", "CVReturn"] }
+objc2-vision = { version = "0.3.2", default-features = false, features = ["VNGeneratePersonSegmentationRequest", "VNObservation", "VNRequest", "VNRequestHandler", "VNStatefulRequest", "objc2-core-video"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["NSApplication", "NSImage"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = ["AI_MachineLearning", "Foundation_Collections", "Win32_System_WinRT"] }
+
+[build-dependencies]
+embed-resource = "3.0.12"
+
+[dev-dependencies]
+pollster = "1.0.2"
+sevenz-rust2 = { version = "0.27.0", default-features = false, features = ["compress"] }
+rars = { version = "0.13.2", default-features = false, features = ["write"] }
+
+[package.metadata.packager]
+product-name = "Open Map Video"
+identifier = "app.openmapvideo"
+formats = ["dmg", "nsis"]
+icons = ["assets/icons/app.icns", "assets/icons/app.ico"]
+out-dir = "target/packaging/out"
+# every licence notice ships in `licenses` (About links to it); scripts/package-desktop.py adds the
+# LGPL encoder as `ffmpeg`/`ffmpeg.exe` (what export::ffmpeg_candidates looks for) with its notices and sources
+resources = [{ src = "docs/licenses", target = "licenses" }, { src = "LICENSE", target = "licenses/open-map-video.txt" }]

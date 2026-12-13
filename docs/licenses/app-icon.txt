@@ -1,0 +1,5 @@
+Open Map Video app icon
+
+Files: assets/icons/app.png, app.icns, app.ico.
+Original design by the Open Map Video author.
+Licence: MIT, the same as the app (see open-map-video.txt).

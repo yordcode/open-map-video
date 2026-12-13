@@ -1,0 +1,27 @@
+Bundled offline roads: Myanmar and Thailand, 2026-01-01.
+Data © OpenStreetMap contributors, licensed under the Open Database License 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The bundled assets/regional-road-map.json.gz road map is distributed under the ODbL.
+The extract comes from the public Geofabrik snapshots below. It retains road
+geometry and access for car, motorcycle and walking animation paths.
+Coverage includes primary, secondary and tertiary roads and their links,
+motorways and trunk roads, plus selected metropolitan local networks.
+It includes static turn rules where both roads and an unambiguous junction
+are present. It omits conditional and via-way restrictions. The database is
+a static snapshot for animation paths.
+
+https://download.geofabrik.de/asia/myanmar-260101.osm.pbf
+https://download.geofabrik.de/asia/thailand-260101.osm.pbf
+
+SHA-256 for Myanmar: db3fc67b7c07cf11c6672a04e2909cce2ab79aea3f6154d11c91e7bec650edc2
+SHA-256 for Thailand: 1532b67d0e3a8d99818ffb47b56d318a6d0bb7a1107e6542235a940a5b0aaeb1
+
+The database can be reproduced from these extracts using
+scripts/build-regional-road-map.py and PyOsmium 4.3.0.
+
+The bundled assets/regional-road-map.json.gz database is also distributed under
+the ODbL. It contains simplified geometry for motorway, trunk, primary and
+secondary roads from the same snapshots, and can be reproduced using
+scripts/build-regional-road-map.py and PyOsmium 4.3.0.

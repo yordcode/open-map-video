@@ -1,0 +1,10 @@
+Myanmar states and regions, districts and townships
+
+Files: assets/regional-adm1-mmr.geojson.gz (15 features), assets/regional-adm2-mmr.geojson.gz
+(80 features), assets/regional-adm3-mmr.geojson.gz (330 features), built by
+scripts/build-boundaries.py from the owner's own map files.
+
+Source: made by the Open Map Video author for this app. No third-party boundary data is used.
+Licence: MIT, the same as the app (see open-map-video.txt).
+
+Open Map Video gzip-compresses the GeoJSON without changing coordinates, names or codes.

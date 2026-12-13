@@ -1,0 +1,49 @@
+# Editing maps and video
+
+The editor includes 88 callout presets, 21 chart kinds, 12 TextFX presets, three arrow families and 16 region effects. Geographic imports support GeoJSON, KML/KMZ, Shapefile, CSV and GPX. Imported regions retain their holes and islands; choose a ring in the inspector to edit it. Flat maps and camera moves wrap across the dateline.
+
+Projects are saved as readable JSON in `.omv` files. Existing `.omv.json` files still open. **Save portable bundle** copies linked media into a sibling `.assets` directory. Keep the project and assets folder together when moving it between computers. The app also keeps rotating recovery snapshots and can restore them at startup.
+
+
+Audio speed ranges from 0.25× to 4×, with pitch-preserving preview/export processing. Trim and used length are stored in source time; timeline duration and fades use scene time. Preview decoding has memory limits; very large audio assets may require a shorter source file.
+
+New projects open over Myanmar and Thailand. A fresh installation starts on **Satellite** with labels on. New projects remember the last map style you chose. It can search bundled places, pick country and first-level boundaries, and calculate car, motorcycle or walking paths for map animations. The road network covers main roads and selected local networks around major destinations. The regional **Route library** also has editable bridge, railway and highway alignments. Added layers retain their data sources, and exports include credits.
+
+Use **Add** to review features from GeoJSON, KML, KMZ, Shapefile, zipped Shapefile, CSV or GPX. Search the list and choose which features to add. **Name field** maps a source attribute to timeline names and to pin or area labels. A feature that contains several shapes stays grouped in the chooser. The selected features import together in one undo step.
+
+Map settings and camera stops offer Satellite, Streets, Light, Dark, Terrain, Waterways and Detailed. Older projects retain their saved colour palettes. Terrain shades Mapzen elevation tiles and overzooms past level 15. Waterways highlights mapped coastlines, lakes, rivers and streams, with overzoom beyond level 14. Detailed shows roads, rail, parks and buildings, with optional place names. Base styles and place-name visibility can change at camera stops. Satellite starts with country borders and labels visible. State/province borders and roads are independent overlays, hidden by default. The road overlay shows major roads worldwide and additional regional roads in Myanmar and Thailand at closer zooms.
+
+Markers have an independent **Exit** setting with **None**, **Fade** and **Zoom out**. Set an exit length and choose where the marker ends. Zoom out shrinks the badge, icon, label and accents together around the marker's anchor. Labels can appear above or beside a pin, wrap to a width measured in pin widths and use an optional text shadow. In the label field, press Shift+Enter for a new line and Enter to finish editing.
+
+**Motion blur** applies to camera movement during playback and export. Playback uses fewer samples for responsiveness. Both use the shutter duration set by the export frame rate. Scene layers stay sharp.
+
+Optional online services include [Photon](https://github.com/komoot/photon#demo-server), [geoBoundaries](https://www.geoboundaries.org/api) and [Valhalla](https://github.com/valhalla/valhalla#demo-server). Enable requests in **Map tools → Services** to use your configured provider. Map imagery loads independently of these optional services. Online search queries and coordinates go to the selected provider. Provider usage terms and rate limits apply.
+
+The editor and exporter use cached map tiles first and request missing tiles from the map provider. These requests reveal which areas you view. Without a connection, the app uses lower-resolution cached imagery or the built-in atlas. The editor retries missing tiles automatically. Satellite always has a global fallback, even on the first offline launch. The bundled NASA Blue Marble image is from January 2004 and loses detail at close zoom. Streets and Detailed use the drawn atlas when uncached.
+
+Water scans use OpenFreeMap polygons and fall back to bundled coastlines, lakes and river channels if the service is unavailable.
+
+**3D models → Model library…** offers six original offline models for Myanmar and Thailand maps. Search by model, category or regional keywords, filter favorites and select **Add to map** to place a portable model at the map center. Favorites are stored on this device.
+
+**3D models → Import file…** imports GLB/glTF, FBX and COLLADA scenes and OBJ, STL and PLY meshes as portable layers. ZIP, 7z and RAR archives can contain any of these formats. 7z import supports unencrypted LZMA, LZMA2, and stored entries. RAR import supports unencrypted single-volume archives. If an archive contains several models, choose one in the import dialog. Keep linked data and textures in or beneath the model folder inside the archive. OBJ imports support polygon faces, relative MTL files, diffuse PNG or JPEG textures and material opacity. Keep an OBJ and its resources in the same asset folder when importing. FBX imports static polygon scenes from text or binary files and preserves instance transforms and embedded or local PNG/JPEG base textures. COLLADA (.dae) imports static polygon scenes with instance transforms and standard materials, including local PNG/JPEG base textures. STL supports ASCII and binary triangle meshes. PLY supports ASCII and both binary byte orders, polygon faces, and optional vertex normals and colors. GLB/glTF supports opaque, cutout or blended materials and embedded rigid-node animation. Set map position, elevation, meters per model unit, rotation and timing in the inspector. Preview and export share the renderer, with depth between models and the displayed map surface. PNG/JPEG base-color, metallic/roughness, occlusion, emissive and normal textures are supported.
+
+Models support spin, and drawn or copied paths with editable curves. For embedded animation, choose a clip, speed, repeat and source offset. Turning off **Play embedded animation** holds the clip at that offset. Splits and trims preserve its original animation clock.
+
+UV-set selection, texture offset/rotation/scale, wrapping and filtering follow the imported material. Cutout holes preserve color and depth; single-sided/double-sided materials and mirrored nodes render as authored. Blended materials sort across models, with possible artifacts where transparent surfaces intersect.
+
+**Map settings → 3D lighting** offers Daylight, Morning, Midday, Evening and Soft light presets, plus editable sun azimuth/elevation, strength and ambient fill; each model has Brightness. Existing projects keep lighting disabled, and Diffuse remains the default shading mode. Metallic/roughness uses imported factors/maps, view-dependent highlights, ambient occlusion, emissive color and tangent-space normal detail. Authored tangents are retained; missing frames are generated with MikkTSpace. Imported unlit materials ignore sun shading.
+
+Use **Surface ripple** or **Surface light sweep** in a 3D model inspector to animate colored bands over its visible geometry. Adjust the timing, color, width and brightness, plus ring count for ripple or direction and passes for sweep. Both effects follow the original model clip clock across cuts.
+
+Enable **Rooftop fireworks** in a 3D model inspector to launch bursts from the top of its current pose. Adjust delay, duration, volleys, shells, height and color. The bursts follow model movement and share opaque model and ground depth in preview and export.
+
+Image, video, title, TextFX and callout inspectors offer **3D attachment** controls for mounting a layer on a model roof or face. Choose **Pick surface in preview**, then click a visible face of the parent. The picker follows the current model pose and respects the map, other models and visible attachments. Clicks pass through holes in textures, masked video and the empty space around lettering. Escape cancels. Set physical width/height, local offsets, billboard/fixed orientation, face visibility and rotation/opacity keys. Attached media shares model/map depth in preview and export; crop, masks, fit, warp and source audio remain available. **Detach and freeze 3D placement** keeps the current physical plane. Parent deletion offers freeze, remaining split segments or deletion with followers. Titles, TextFX and callouts retain their fonts, photos and animation timing. Use **Fit attachment to content** after editing a label that outgrows its saved canvas.
+
+Model inspectors offer **Contact shadow** strength/size and **Cast shadow** strength/length, with an optional direction override. Shared **Shadow stretch** is in 3D lighting. Cast shadows follow sun direction even with illumination off; elevations below 1° use a finite 1° length. These shadows use the local ground plane. Curved terrain and shadows on other models remain unsupported. Existing projects start with both shadows off.
+
+## Arrange clips and tracks
+
+- Drag the middle of a clip left or right to change when it plays. Drag an edge to change its duration. A new pin lasts until the project ends unless you drag its right edge.
+- Drag a clip vertically into free space on another track to move just that clip. The original track stays in place, even when empty. Clips can share a track when their times do not overlap.
+- Drag the track name or dotted grip to move the entire row. You can also select a track and use its up or down arrow. Higher tracks appear in front of lower ones. Models and attached surfaces share a 3D scene and use depth within it.
+- Use the eye to hide an object and the lock to protect it from edits. Right-click a track name to add or remove a track. Removing a populated track deletes its clips.
