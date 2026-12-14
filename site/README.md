@@ -11,7 +11,7 @@ python3 scripts/build-site.py
 python3 -m http.server 4173 --bind 127.0.0.1 --directory target/pages-preview
 ```
 
-Open http://127.0.0.1:4173/. This mode requires the local v1.0.0 QA installers and draft archives. It checks the copied files against both original manifests. Keep this folder private.
+Open http://127.0.0.1:4173/. This mode requires the local v1.0.1 QA installers and draft archives. It checks the copied files against both original manifests. Keep this folder private.
 
 ## Prepare public files
 

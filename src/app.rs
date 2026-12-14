@@ -2925,7 +2925,7 @@ impl App {
 
         // map overlay buttons: editor only, never exported
         let bar = Rect::from_min_max(
-            pos2(rect.max.x - 230.0, rect.min.y + 8.0),
+            pos2((rect.max.x - 230.0).max(rect.min.x + 8.0), rect.min.y + 8.0),
             pos2(rect.max.x - 8.0, rect.min.y + 36.0),
         );
         ui.scope_builder(
@@ -2933,7 +2933,7 @@ impl App {
                 .max_rect(bar)
                 .layout(Layout::right_to_left(Align::Center)),
             |ui| {
-                group(ui, |ui| {
+                crate::theme::group_wrap(ui, |ui| {
                     if icon_button(ui, icon::COMPASS, "North up, no tilt").clicked() {
                         (self.cam.bearing, self.cam.pitch, self.pitch_anim) = (0.0, 0.0, None);
                     }
@@ -2955,6 +2955,15 @@ impl App {
                     }
                     if icon_button(ui, icon::MAP_TRIFOLD, "Map").clicked() {
                         self.map_settings = true;
+                    }
+                    for (icon, label, step) in [
+                        (icon::PLUS, "Zoom map in", 1.0),
+                        (icon::MINUS, "Zoom map out", -1.0),
+                    ] {
+                        if icon_button(ui, icon, label).clicked() {
+                            self.zoom_map_at(rect, rect.center(), step);
+                            ui.ctx().request_repaint();
+                        }
                     }
                 });
             },
@@ -3211,6 +3220,18 @@ impl App {
     }
 
     fn map_input(&mut self, ui: &egui::Ui, resp: &egui::Response, rect: Rect) {
+        // Navigate the visible canvas independently of the selected layer's editing mode.
+        if ui.is_enabled()
+            && ui.rect_contains_pointer(rect)
+            && let Some(point) =
+                ui.input(|i| i.pointer.hover_pos().filter(|_| !i.pointer.any_down()))
+        {
+            let dz = ui
+                .input(|i| i.smooth_scroll_delta.y as f64 / 200.0 + (i.zoom_delta() as f64).log2());
+            if dz.is_finite() && dz != 0.0 {
+                self.zoom_map_at(rect, point, dz);
+            }
+        }
         if self.canvas_text.is_some() || self.title_edit.is_some() {
             return;
         }
@@ -3358,16 +3379,6 @@ impl App {
                 i.pointer.latest_pos(),
             )
         });
-
-        if resp.hovered() {
-            let (scroll, pinch) = ui.input(|i| (i.smooth_scroll_delta.y, i.zoom_delta()));
-            let dz = scroll as f64 / 200.0 + (pinch as f64).log2();
-            if dz != 0.0
-                && let Some(p) = resp.hover_pos()
-            {
-                self.zoom_map_at(&view, rect, local(p), dz);
-            }
-        }
 
         if resp.drag_started()
             && let Some(o) = origin
@@ -4423,13 +4434,15 @@ impl App {
             && self.footage_handle_at(ui.ctx(), &view, rect, p).is_none()
             && matches!(self.try_pick(&view, rect, p), Ok(None))
         {
-            self.zoom_map_at(&view, rect, local(p), 1.0);
+            self.zoom_map_at(rect, p, 1.0);
         }
     }
 
-    // Wheel, pinch and double-click share the same pointer anchor.
-    fn zoom_map_at(&mut self, view: &View, rect: Rect, point: Pos2, dz: f64) {
-        let before = view.unproject(point.into());
+    fn zoom_map_at(&mut self, rect: Rect, anchor: Pos2, dz: f64) {
+        self.playing = false;
+        self.preview_until = None;
+        let point = anchor - rect.min.to_vec2();
+        let before = self.view(rect).unproject(point.into());
         self.cam.zoom = (self.cam.zoom + dz).clamp(0.0, 19.0);
         if let (Some(a), Some(b)) = (before, self.view(rect).unproject(point.into())) {
             shift_center(&mut self.cam, [a[0] - b[0], a[1] - b[1]]);
@@ -8234,9 +8247,7 @@ impl App {
             ui.label("Free and open source for macOS and Windows.");
             ui.weak(concat!(
                 "Version ",
-                env!("CARGO_PKG_VERSION_MAJOR"),
-                ".",
-                env!("CARGO_PKG_VERSION_MINOR"),
+                env!("CARGO_PKG_VERSION"),
                 " | Developed by Yord | MIT License"
             ));
             ui.hyperlink_to("yord.dev", "https://yord.dev");
@@ -8912,6 +8923,110 @@ fn shape_icon(p: &Painter, r: Rect, s: Shape, col: Color32) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn map_zoom_after_adding_layers() {
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        crate::theme::apply(&ctx);
+        let mut app = App::with_tiles(&ctx, TileCache::without_workers(Default::default()));
+        let frame = |app: &mut App, events| {
+            crate::theme::test_frame(
+                &ctx,
+                egui::RawInput {
+                    screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1280., 850.))),
+                    events,
+                    ..Default::default()
+                },
+                |ui| {
+                    app.workspace_panels(ui, &[]);
+                    egui::CentralPanel::default().show(ui, |ui| app.center(ui));
+                },
+            )
+        };
+        frame(&mut app, vec![]);
+        let p = app.map_rect.center();
+        for _ in 0..2 {
+            app.add_layer(Layer::new_marker(
+                app.cam.center,
+                String::new(),
+                [255; 4],
+                0.,
+            ));
+            frame(&mut app, vec![Event::PointerMoved(p)]);
+        }
+        let initial = app.cam.zoom;
+        for (label, expected) in [("Zoom map in", initial + 1.), ("Zoom map out", initial)] {
+            let tree = frame(&mut app, vec![])
+                .platform_output
+                .accesskit_update
+                .unwrap();
+            let (_, node) = tree
+                .nodes
+                .iter()
+                .find(|(_, n)| n.label() == Some(label))
+                .unwrap();
+            let b = node.bounds().unwrap();
+            let pos = pos2((b.x0 + b.x1) as f32 * 0.5, (b.y0 + b.y1) as f32 * 0.5);
+            assert!(app.map_rect.contains(pos));
+            for pressed in [true, false] {
+                frame(
+                    &mut app,
+                    vec![
+                        Event::PointerMoved(pos),
+                        Event::PointerButton {
+                            pos,
+                            button: egui::PointerButton::Primary,
+                            pressed,
+                            modifiers: Modifiers::NONE,
+                        },
+                    ],
+                );
+            }
+            assert_eq!(app.cam.zoom, expected);
+        }
+        app.playing = true;
+        frame(&mut app, vec![Event::PointerMoved(p)]);
+        let zoom = app.cam.zoom;
+        frame(&mut app, vec![Event::Zoom(2.)]);
+        assert_eq!(app.cam.zoom, zoom + 1.);
+        assert!(!app.playing);
+        frame(
+            &mut app,
+            vec![Event::MouseWheel {
+                unit: egui::MouseWheelUnit::Point,
+                phase: egui::TouchPhase::Move,
+                source: egui::MouseWheelSource::Trackpad,
+                delta: vec2(0., -40.),
+                modifiers: Modifiers::NONE,
+            }],
+        );
+        assert!(app.cam.zoom < zoom + 1.);
+        app.add_layer(Layer::new_title("Title".into(), [0.5, 0.5], 0.));
+        assert!(app.begin_canvas_text(2, p, app.map_rect));
+        let zoom = app.cam.zoom;
+        frame(
+            &mut app,
+            vec![Event::PointerMoved(p + vec2(160., 70.)), Event::Zoom(2.)],
+        );
+        assert!(app.cam.zoom > zoom);
+
+        // Windows delivers wheel and Ctrl+wheel gestures as line deltas.
+        for modifiers in [Modifiers::NONE, Modifiers::CTRL | Modifiers::COMMAND] {
+            let zoom = app.cam.zoom;
+            frame(
+                &mut app,
+                vec![Event::MouseWheel {
+                    unit: egui::MouseWheelUnit::Line,
+                    phase: egui::TouchPhase::Move,
+                    source: egui::MouseWheelSource::Wheel,
+                    delta: vec2(0., 1.),
+                    modifiers,
+                }],
+            );
+            assert!(app.cam.zoom > zoom, "{modifiers:?}");
+        }
+    }
+
     #[test]
     fn double_click_blank_map_zooms_at_pointer() {
         for tool in [Tool::Select, Tool::Pan] {

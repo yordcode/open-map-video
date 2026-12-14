@@ -1,6 +1,12 @@
 # Release notes
 
-## 1.0.0 — release candidate
+## 1.0.1 — 14 December 2026
+
+- Use the − and + buttons in the top-right corner of the map to zoom out or in.
+- Pinch or scroll over the map while editing a layer, including when typing in a text box.
+- Zooming pauses playback so the camera stays where you put it.
+
+## 1.0.0
 
 Create and export animated maps on macOS and Windows. The editor includes a timeline with multiple objects per track, camera moves, route animation, text editing on the map, media overlays, weather effects and 3D models.
 
