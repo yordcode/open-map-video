@@ -12,7 +12,7 @@ On Mac, check **Apple menu → About This Mac → Chip**. On Windows, check **Se
 
 ## Verify the download
 
-These builds have no verified publisher signature. The Mac executable has a local ad hoc signature. The app bundle has no resource seal and fails strict signature verification. It has not been notarized. macOS may block it. Checksums detect changes to the downloaded files. They cannot verify the publisher on their own.
+These builds have no verified publisher signature. The replacement v1.0.1 Mac download from 15 December 2026 has an ad hoc signature covering the app and its resources. It has no Apple Developer ID or notarization. macOS may still block it. Checksums detect changes to the downloaded files. They cannot verify the publisher on their own.
 
 In Terminal on macOS, from the folder containing both downloads, run
 
@@ -33,6 +33,8 @@ Get-FileHash -Algorithm SHA256 .\Open-Map-Video-Windows-x64.exe
 Compare all 64 hexadecimal characters with the entry for that file in `SHA256SUMS.txt`. Letter case does not matter. Stop if the values differ, the source is unfamiliar, or security software reports malware.
 
 ## macOS
+
+If an earlier download says the app is damaged, discard that copy and download the replacement DMG and checksum file together. If the new copy still shows a damage or malware alert, stop. Leave macOS protections enabled.
 
 1. Save your work and quit the previous version. If replacing it, move the old app from Applications to Trash.
 2. Open the DMG. Drag **Open Map Video** to **Applications** and eject the disk image.

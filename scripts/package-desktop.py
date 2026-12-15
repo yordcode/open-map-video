@@ -105,6 +105,30 @@ def installer_config(metadata, output, ffmpeg, system, apple_identity, ffmpeg_no
     return config
 
 
+def package_adhoc_mac(config, output, env):
+    """Seal the complete app, including its resources, before creating the disk image."""
+    output.mkdir(parents=True, exist_ok=True)
+    name = config["product-name"]
+    arch = {"arm64": "aarch64"}.get(platform.machine(), platform.machine())
+    dmg = output / f"{name}_{config['version']}_{arch}.dmg"
+    with tempfile.TemporaryDirectory(dir=output) as tmp:
+        staging = Path(tmp)
+        bundle_config = {**config, "formats": ["app"], "outDir": tmp}
+        run("cargo", "packager", "--config", json.dumps(bundle_config), env=env)
+        app = staging / f"{name}.app"
+        run("codesign", "--force", "--sign", "-", str(app / "Contents/Resources/ffmpeg"))
+        run("codesign", "--force", "--sign", "-", str(app))
+        run("codesign", "--verify", "--deep", "--strict", str(app))
+        image = staging / "image"
+        image.mkdir()
+        app.rename(image / app.name)
+        (image / "Applications").symlink_to("/Applications")
+        run("hdiutil", "create", "-srcfolder", str(image), "-volname", name,
+            "-format", "UDZO", str(staging / "release.dmg"))
+        run("hdiutil", "verify", str(staging / "release.dmg"))
+        (staging / "release.dmg").replace(dmg)
+
+
 def notarize_dmg(dmg, profile):
     run("codesign", "--verify", "--strict", str(dmg))
     result = json.loads(
@@ -252,6 +276,8 @@ def main():
             env["APPLE_KEYCHAIN_PROFILE"] = args.notary_profile
         if thumbprint:
             package_signed_windows(config, output, thumbprint, timestamp_url, env)
+        elif system == "Darwin" and not args.signing_identity:
+            package_adhoc_mac(config, output, env)
         else:
             run("cargo", "packager", "--config", json.dumps(config), env=env)
         if args.notary_profile:
