@@ -12,7 +12,7 @@ On Mac, check **Apple menu → About This Mac → Chip**. On Windows, check **Se
 
 ## Verify the download
 
-These builds have no verified publisher signature. The replacement v1.0.1 Mac download from 15 December 2026 has an ad hoc signature covering the app and its resources. It has no Apple Developer ID or notarization. macOS may still block it. Checksums detect changes to the downloaded files. They cannot verify the publisher on their own.
+These builds have no verified publisher signature. The Mac download has an ad hoc signature covering the app and its resources. It has no Apple Developer ID or notarization. macOS may still block it. Checksums detect changes to the downloaded files. They cannot verify the publisher on their own.
 
 In Terminal on macOS, from the folder containing both downloads, run
 

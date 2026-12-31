@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.0.2 — 31 December 2026
+
+- Fixed stray lines that could stretch across the map from sharp corners in country and area borders.
+- Fixed border rendering for tiny islands that shrink to a single point when zoomed out.
+- Existing projects use the fix automatically. You can keep your current layers.
+
 ## 1.0.1 — 14 December 2026
 
 - Use the − and + buttons in the top-right corner of the map to zoom out or in.

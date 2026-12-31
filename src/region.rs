@@ -439,20 +439,35 @@ pub(crate) fn stroke_path(
     if frac <= 0.0 || stroke.color.a() == 0 {
         return;
     }
-    if frac >= 1.0 && !dashed {
-        if path.first() == path.last() {
-            painter.add(Shape::closed_line(path[..path.len() - 1].to_vec(), stroke));
-        } else {
-            painter.add(Shape::line(path.to_vec(), stroke));
-        }
+    let mut line = if frac >= 1.0 {
+        path.to_vec()
+    } else {
+        pos(prefix(&world(path), frac as f64))
+    };
+    // Small islands can project to a single pixel. Never stroke zero-length edges.
+    line.dedup();
+    if line.len() < 2 {
         return;
     }
-    let line = pos(prefix(&world(path), frac as f64));
     if dashed {
         painter.extend(Shape::dashed_line(&line, stroke, 12.0 * s, 8.0 * s));
-    } else {
-        painter.add(Shape::line(line, stroke));
+        return;
     }
+    // The repeated first point closes the ring. Open strokes limit sharp joins,
+    // but a near-exact reversal can still leave the join normal undefined.
+    let mut start = 0;
+    for (i, edge) in line.windows(3).enumerate() {
+        let a = edge[1] - edge[0];
+        let b = edge[2] - edge[1];
+        if a.dot(b) < 0. && (a.normalized() + b.normalized()).length_sq() < 1e-8 {
+            painter.add(Shape::line(line[start..=i + 1].to_vec(), stroke));
+            start = i + 1;
+        }
+    }
+    if start > 0 {
+        line.drain(..start);
+    }
+    painter.add(Shape::line(line, stroke));
 }
 
 /// The part of the closed outline between fractions `f0` and `f1` of its length.
@@ -1735,6 +1750,86 @@ mod tests {
     use crate::geo::fit_bounds;
     use crate::project::{Camera, ExitFx, Layer, Placement, Project, Region, RegionFx};
     use egui::pos2;
+
+    fn check_border(ctx: &egui::Context, mut points: Vec<Pos2>, name: &str, zoom: f64) {
+        let mut output = ctx.run_ui(Default::default(), |ui| {
+            let stroke = Stroke::new(2., Color32::RED);
+            stroke_path(ui.painter(), &closed(&points), 1., stroke, false, 1.);
+        });
+        output.textures_delta.clear();
+
+        // Check each vertex, including the antialiasing fringe, against the
+        // original ring. Sorting keeps the search local even on long coasts.
+        points.sort_unstable_by(|a, b| a.x.total_cmp(&b.x));
+        let mut vertices = 0;
+        for prim in ctx.tessellate(output.shapes, 1.) {
+            let egui::epaint::Primitive::Mesh(mesh) = prim.primitive else {
+                continue;
+            };
+            for v in mesh.vertices {
+                let start = points.partition_point(|p| p.x < v.pos.x - 4.);
+                let near = points[start..]
+                    .iter()
+                    .take_while(|p| p.x <= v.pos.x + 4.)
+                    .any(|p| p.distance_sq(v.pos) <= 16.);
+                assert!(near, "{name} zoom {zoom} spike at {:?}", v.pos);
+                vertices += 1;
+            }
+        }
+        let collapsed = points.iter().all(|p| *p == points[0]);
+        assert_eq!(vertices == 0, collapsed, "{name} zoom {zoom}");
+    }
+
+    #[test]
+    #[ignore = "exhaustive Myanmar and Thailand border rendering audit"]
+    fn bundled_subdivision_borders_stay_on_their_rings() {
+        use crate::{boundary_pick::import_region, regional_boundaries};
+
+        let ctx = egui::Context::default();
+        let size = [1920., 1080.];
+        for iso in ["MMR", "THA"] {
+            for level in 0..=regional_boundaries::max_level(iso) {
+                let (_, features) = regional_boundaries::load(iso, level).unwrap();
+                assert!(!features.is_empty());
+                let mut rings = 0;
+                for feature in features {
+                    let region = import_region(feature).unwrap();
+                    let boundaries = region.polygons().flat_map(|(outer, holes)| {
+                        std::iter::once(outer).chain(holes.iter().map(Vec::as_slice))
+                    });
+                    for ring in boundaries {
+                        rings += 1;
+                        let mut camera = fit_bounds(ring, size, 0.15);
+                        for zoom in [3., 5., 8., camera.zoom] {
+                            camera.zoom = zoom;
+                            let view = View::new(&camera, size, false);
+                            let points = ring
+                                .iter()
+                                .map(|p| Pos2::from(view.project(to_world(*p)).unwrap()))
+                                .collect();
+                            check_border(&ctx, points, &region.name, zoom);
+                        }
+                    }
+                }
+                println!("{iso} ADM{level}: {} areas, {rings} rings", features.len());
+            }
+        }
+    }
+
+    #[test]
+    fn sharp_coastline_stroke_stays_near_the_region() {
+        let ctx = egui::Context::default();
+        let a = pos2(20., 20.);
+        let b = pos2(100., 20.);
+        check_border(
+            &ctx,
+            vec![a, b, pos2(21., 20.1), pos2(20., 80.)],
+            "inlet",
+            1.,
+        );
+        check_border(&ctx, vec![a, b, b, a], "reversal", 1.);
+        check_border(&ctx, vec![a, a, a], "collapsed island", 1.);
+    }
 
     #[test]
     fn effect_delay_and_parameters_roundtrip() {
