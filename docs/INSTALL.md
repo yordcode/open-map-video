@@ -1,12 +1,14 @@
 # Install Open Map Video 1.0
 
-Download the installer and `SHA256SUMS.txt` from the **same release** in this repository. GitHub's automatic “Source code” archives contain code for developers. The installers include the editor, offline maps and FFmpeg.
+Download the installer and its checksum (`.deb.sha256` on Linux or `SHA256SUMS.txt` on Mac and Windows) from the **same release** in this repository. GitHub's automatic “Source code” archives contain code for developers. All packages include the editor and offline maps. Linux uses the distribution’s FFmpeg package. The Mac and Windows installers include FFmpeg.
 
 | Computer | File |
 | --- | --- |
 | Mac with Apple silicon | `Open-Map-Video-macOS-arm64.dmg` |
 | Windows 11 on Arm, including Parallels on Apple silicon | `Open-Map-Video-Windows-arm64.exe` |
 | Windows 11 on Intel or AMD x64 | `Open-Map-Video-Windows-x64.exe` |
+| Debian Linux on ARM64, including Kali on Apple silicon | `Open-Map-Video-Linux-arm64.deb` |
+| Debian Linux on Intel or AMD x64 | `Open-Map-Video-Linux-amd64.deb` |
 
 On Mac, check **Apple menu → About This Mac → Chip**. On Windows, check **Settings → System → About → System type**. Use one installer per computer. The Windows builds share an installation folder. Intel Macs and 32-bit Windows are outside this release.
 
@@ -49,6 +51,17 @@ If an earlier download says the app is damaged, discard that copy and download t
 4. Choose the Start menu folder and select **Install**. When setup reports completion, select **Next**.
 5. Choose whether to launch the app and create a desktop shortcut. Select **Finish**.
 
+## Linux
+
+Use a 64-bit Debian 13 or compatible desktop with a Vulkan driver. You may need an internet connection during installation to fetch FFmpeg, graphics drivers and other dependencies. After installation you can edit and export offline.
+
+1. Save your work and close Open Map Video. In the folder containing the download, run `dpkg --print-architecture`. Choose the file ending in `arm64.deb` or `amd64.deb` to match.
+2. Run `sha256sum "Open-Map-Video-Linux-$(dpkg --print-architecture).deb"`. Compare the full hash with the supplied checksum. Stop if they differ.
+3. Run `sudo apt install "./Open-Map-Video-Linux-$(dpkg --print-architecture).deb"`. Check the proposed changes before proceeding.
+4. Open **Open Map Video** from the applications menu or run `openmapvideo`. To open an existing project, run `openmapvideo "My journey.omv"`.
+
+Linux can display saved people masks. Generating new people masks requires Windows or macOS. For MP4 export, the system FFmpeg must support libx264 and AAC.
+
 ## First project
 
 1. Choose **New**, then select the video layout. Zoom the map or use **Find a place**.
@@ -58,4 +71,4 @@ If an earlier download says the app is damaged, discard that copy and download t
 
 Without internet access, map detail depends on the bundled imagery and local cache. See [map sources and usage](../THIRD_PARTY.md). For a blank preview or export failure, check your graphics driver and ensure the complete app is installed. Copying only the Windows EXE leaves out the encoder.
 
-To uninstall, quit the app. On macOS move the app to Trash. On Windows use **Installed apps**. Back up projects and linked media separately.
+To uninstall, quit the app. On macOS move the app to Trash. On Windows use **Installed apps**. On Linux run `sudo apt remove openmapvideo`. Back up projects and linked media separately.

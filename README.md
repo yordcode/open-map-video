@@ -6,12 +6,17 @@
 
 <p align="center">Turn your journeys into animated maps.</p>
 
-Animate a journey, follow a river or show how a city grew. Open Map Video is a free desktop map editor for Apple silicon Macs and Windows 11. It runs locally without an account. The bundled atlas, route data and encoder let you work offline.
+Animate a journey, follow a river or show how a city grew. Open Map Video is a free desktop map editor for Apple silicon Macs, Windows 11 and Debian-based Linux. It runs locally without an account. The bundled atlas and route data let you work offline. Linux uses the system FFmpeg package for video export.
 
 <p align="center">
   <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-macOS-arm64.dmg"><img src="site/download-macos.svg" width="184" alt="Download for macOS (Apple silicon)"></a>
   <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-Windows-x64.exe"><img src="site/download-windows-x64.svg" width="184" alt="Download for Windows x64 (Intel / AMD)"></a>
   <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-Windows-arm64.exe"><img src="site/download-windows-arm64.svg" width="184" alt="Download for Windows ARM64 (Arm processors)"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-Linux-amd64.deb"><img src="site/download-linux-amd64.svg" width="184" alt="Download for Linux x64 (Intel or AMD)"></a>
+  <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-Linux-arm64.deb"><img src="site/download-linux-arm64.svg" width="184" alt="Download for Linux ARM64"></a>
 </p>
 
 ![Open Map Video showing routes across Asia, a selected photo card, its settings and the timeline.](site/editor.png)

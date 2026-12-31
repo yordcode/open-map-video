@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Open Map Video
+GenericName=Map video editor
+Comment=Create animated maps and export videos
+Exec=/usr/bin/openmapvideo %f
+Icon=openmapvideo
+Terminal=false
+Categories=AudioVideo;Video;
+MimeType=application/x-openmapvideo;
+StartupNotify=false

@@ -219,8 +219,8 @@ pub fn ffmpeg_candidates(exe: &Path) -> Vec<PathBuf> {
     v
 }
 
-/// First existing bundled ffmpeg. Development builds fall back to `ffmpeg` on PATH; a release
-/// never runs an unknown ffmpeg, so a missing bundled copy fails with its expected path.
+/// Linux installs the editor beside the distribution's /usr/bin/ffmpeg.
+/// Only development builds may fall back to PATH.
 pub fn ffmpeg_path() -> PathBuf {
     let candidates = std::env::current_exe()
         .map(|e| ffmpeg_candidates(&e))
@@ -282,7 +282,12 @@ pub fn spawn_ffmpeg(bin: impl AsRef<std::ffi::OsStr>, args: &[String]) -> anyhow
         .stderr(Stdio::piped())
         .spawn()
         .map_err(|error| {
-            let message = if error.kind() == std::io::ErrorKind::NotFound
+            let message = if cfg!(target_os = "linux")
+                && error.kind() == std::io::ErrorKind::NotFound
+                && Path::new(bin) == Path::new("/usr/bin/ffmpeg")
+            {
+                "FFmpeg was not found. Install the ffmpeg package with your system package manager.".into()
+            } else if error.kind() == std::io::ErrorKind::NotFound
                 && Path::new(bin).components().count() == 1
             {
                 "FFmpeg was not found. Restore the bundled encoder or install FFmpeg on PATH."
@@ -3693,6 +3698,8 @@ mod tests {
         assert!(a.contains("h264_videotoolbox"));
         #[cfg(windows)]
         assert!(a.contains("h264_mf"));
+        #[cfg(target_os = "linux")]
+        assert!(a.contains("-c:v libx264"));
     }
     #[test]
     fn mp4_mixes_audio_clips() {
@@ -3760,6 +3767,11 @@ mod tests {
     }
     #[test]
     fn ffmpeg_candidate_layouts() {
+        #[cfg(target_os = "linux")]
+        assert_eq!(
+            ffmpeg_candidates(Path::new("/usr/bin/openmapvideo")),
+            [PathBuf::from("/usr/bin/ffmpeg")]
+        );
         let b = ffmpeg_candidates(Path::new("/A.app/Contents/MacOS/omv"));
         let encoder = if cfg!(windows) { "ffmpeg.exe" } else { "ffmpeg" };
         assert_eq!(b[0], Path::new("/A.app/Contents/MacOS").join(encoder));

@@ -18,14 +18,16 @@ Esri and its licensors retain rights in their imagery. Credits can vary by locat
 - Bundled maps: the country outlines and the Myanmar states, districts and townships were made for Open Map Video (MIT). Thailand provinces and places: Natural Earth (public domain). Roads © OpenStreetMap contributors (ODbL). Thailand districts: Royal Thai Survey Department, OCHA ROAP, via geoBoundaries (CC BY 3.0 IGO).
 - App icon: original design by the Open Map Video author (MIT).
 - Fonts: IBM Plex and Noto Sans Thai and Myanmar (SIL Open Font License 1.1).
-- Video encoding: FFmpeg (LGPL 2.1), with its notices and source code included with the app.
+- Video encoding: macOS and Windows bundle FFmpeg with source and notices. Linux uses the system FFmpeg package.
 - Person masks on Windows: PP-HumanSeg (Apache 2.0).
 
 ## Software and assets
 
 The [dependency inventory](docs/licenses/rust-crates.txt) records Rust crate versions and license texts. [Installer template credits](scripts/nsis/LICENSE-MIT) cover the adapted NSIS script. See the [PP-HumanSeg notice](docs/licenses/pphumanseg.txt) for model provenance and file hash. [Additional notices](docs/licenses/) include egui fonts and icon sources.
 
-FFmpeg runs as a separate executable under the GNU LGPL 2.1 or later. Its libraries include libvpx and Opus. See [rebuilding the encoder](docs/BUILD.md) and the [FFmpeg distribution checklist](https://ffmpeg.org/legal.html). The release companion archive contains source, build settings and notices. The installed copies are in `ffmpeg-sources` and `ffmpeg-notices` under the app's Resources folder on macOS or beside the executable on Windows. Keep the matching sources available with each binary distribution.
+On Linux, the package manager supplies FFmpeg separately. See `/usr/share/doc/ffmpeg/copyright` for the terms of the installed build.
+
+On macOS and Windows, FFmpeg runs as a separate executable under the GNU LGPL 2.1 or later. Its libraries include libvpx and Opus. See [rebuilding the encoder](docs/BUILD.md) and the [FFmpeg distribution checklist](https://ffmpeg.org/legal.html). The release companion archive contains source, build settings and notices. The installed copies are in `ffmpeg-sources` and `ffmpeg-notices` under the app's Resources folder on macOS or beside the executable on Windows. Keep the matching sources available with each binary distribution.
 
 Tangent generation uses [bevy_mikktspace](https://github.com/bevyengine/bevy_mikktspace); its [third-party notice](docs/licenses/bevy_mikktspace.txt) retains the MikkTSpace and MIT notices.
 Wavefront mesh parsing uses tobj. [tobj notice](docs/licenses/tobj.txt)

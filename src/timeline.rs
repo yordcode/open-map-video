@@ -3641,7 +3641,7 @@ mod tests {
         let mut history = History::default();
         let mut selection = Selection::None;
         let mut frame = |p: &mut Project, events| {
-            ctx.run_ui(
+            let mut out = ctx.run_ui(
                 egui::RawInput {
                     screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(900., 450.))),
                     events,
@@ -3661,11 +3661,9 @@ mod tests {
                         &[],
                     );
                 },
-            )
-            .platform_output
-            .accesskit_update
-            .unwrap()
-            .nodes
+            );
+            out.textures_delta.clear();
+            out.platform_output.accesskit_update.unwrap().nodes
         };
         let nodes = frame(&mut p, vec![]);
         let r = nodes

@@ -2,6 +2,19 @@
 
 Use a current stable Rust toolchain with Cargo (edition 2024), Git and a native C/C++ compiler. The app and model crate each have a lockfile. On Apple silicon install the Xcode Command Line Tools. On Windows use the Visual Studio C++ build tools and Windows SDK for the architecture you want to build. Use a matching Rust host toolchain. There is no need to download map data to compile the editor.
 
+## Linux packages
+
+Build on Debian 13 with a current stable Rust toolchain. Run the following on each target architecture from the repository root.
+
+```sh
+sudo apt install build-essential pkg-config cmake libasound2-dev libxkbcommon-dev libwayland-dev libssl-dev dpkg-dev xz-utils
+bash scripts/package-linux.sh
+```
+
+The package and SHA-256 file go to `target/packaging/linux/`. For an existing GNU/Linux build, pass the executable and output directory as arguments to the script. The package architecture and minimum glibc version come from the executable. FFmpeg is a system dependency on Linux.
+
+For a clean test, copy `scripts/test-linux.sh` beside the package and checksum, then run `bash test-linux.sh` from a desktop terminal. It waits for the editor to close, removes the installed package, clears the current user's Open Map Video cache and installs the new package. It checks the encoder and opens the editor. Projects, recovery files and settings stay in place.
+
 ## Local development
 
 Run these commands from the repository root.
@@ -13,7 +26,7 @@ cargo test --locked --manifest-path crates/model3d/Cargo.toml
 cargo run --locked
 ```
 
-For video and audio features, use a trusted FFmpeg build with VideoToolbox on macOS or Media Foundation on Windows, plus AAC, VP9, Opus, GIF and PAM. Debug builds can use FFmpeg on PATH. For a standalone release executable, place the matching encoder beside it. The Mac app also looks in `Contents/Resources`. Release builds do not search PATH.
+For video and audio features, use a trusted FFmpeg build with VideoToolbox on macOS, Media Foundation on Windows or libx264 on Linux, plus AAC, VP9, Opus, GIF and PAM. Debug builds can use FFmpeg on PATH. For a standalone release executable, place the matching encoder beside it. The Mac app also looks in `Contents/Resources`. Release builds do not search PATH.
 
 ```sh
 cargo build --release --locked
@@ -29,7 +42,7 @@ For an audit of a Mac with the app installed, run `python3 scripts/audit-ui-maco
 
 ## Rebuild the encoder
 
-The release companion archive `Open-Map-Video-encoder-sources.zip` includes FFmpeg 9.1, libvpx, Opus, pkgconf, license notices and build settings. Verify its SHA-256 before extracting it. The same source tarballs are also in each installation's `ffmpeg-sources` directory. The app runs the encoder as a separate program.
+The release companion archive `Open-Map-Video-encoder-sources.zip` includes FFmpeg 9.1, libvpx, Opus, pkgconf, license notices and build settings. Verify its SHA-256 before extracting it. The same source tarballs are also in each Mac and Windows installation's `ffmpeg-sources` directory. The app runs the encoder as a separate program.
 
 From the source repository on an Apple silicon build host, use Bash, make, tar, Perl and the Xcode Command Line Tools. For Windows cross-builds, also install [LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw/releases) with UCRT (the reference toolchain is 20261202). Set the paths below to the extracted directories.
 

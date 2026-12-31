@@ -8244,7 +8244,7 @@ impl App {
         let centre = self.popup_centre(&ctx);
         crate::theme::popup(&ctx, "About", centre, 420.0, &mut self.about, |ui| {
             ui.label("Trace a journey, follow a river, or show how a city grew. Turn the places you care about into animated maps.");
-            ui.label("Free and open source for macOS and Windows.");
+            ui.label("Free and open source for macOS, Windows and Linux.");
             ui.weak(concat!(
                 "Version ",
                 env!("CARGO_PKG_VERSION"),

@@ -134,12 +134,16 @@ fn set_dock_icon() {
 fn main() -> eframe::Result {
     #[cfg(target_os = "macos")]
     let _document_handler = mac_open::install();
+    let compact = cfg!(any(windows, target_os = "linux"));
+    let viewport = egui::ViewportBuilder::default();
+    #[cfg(target_os = "linux")]
+    let viewport = viewport.with_app_id("openmapvideo");
     let opts = eframe::NativeOptions {
         renderer: eframe::Renderer::Wgpu,
-        viewport: egui::ViewportBuilder::default()
-            // A 900-point window hides the timeline on scaled Windows desktops.
-            .with_inner_size(if cfg!(windows) { [1120.0, 640.0] } else { [1400.0, 900.0] })
-            .with_maximized(cfg!(windows))
+        viewport: viewport
+            // Keep the timeline visible on small desktops and virtual displays.
+            .with_inner_size(if compact { [1120.0, 640.0] } else { [1400.0, 900.0] })
+            .with_maximized(compact)
             .with_icon(eframe::icon_data::from_png_bytes(APP_ICON).expect("valid application icon"))
             .with_title("Open Map Video"),
         ..Default::default()
