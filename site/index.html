@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Open Map Video — Animated maps for Mac and Windows</title>
-  <meta name="description" content="Draw routes, animate maps and export videos on macOS and Windows. Free, open source and usable offline.">
+  <title>Open Map Video — Animated maps for Mac, Windows and Linux</title>
+  <meta name="description" content="Draw routes, animate maps and export videos on macOS, Windows and Linux. Free, open source and usable offline.">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -32,6 +32,12 @@
         <a href="downloads/Open-Map-Video-Windows-arm64.exe" download aria-label="Download for Windows ARM64">
           <svg aria-hidden="true"><use href="#win"/></svg><span>Windows ARM64<small>Arm processors | EXE</small></span>
         </a>
+        <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-Linux-amd64.deb" aria-label="Download for Linux x64">
+          <img src="linux-platform.svg" width="25" height="25" alt=""><span>Linux x64<small>Intel or AMD | DEB</small></span>
+        </a>
+        <a href="https://github.com/yordcode/open-map-video/releases/latest/download/Open-Map-Video-Linux-arm64.deb" aria-label="Download for Linux ARM64">
+          <img src="linux-platform.svg" width="25" height="25" alt=""><span>Linux ARM64<small>Arm processors | DEB</small></span>
+        </a>
       </div>
       <p class="notice">Unsigned builds <a href="#install">Installation help</a> <a href="downloads/SHA256SUMS.txt">Checksums</a></p>
     </section>
@@ -41,12 +47,15 @@
     <div class="info">
       <section id="install">
         <h2>Installation</h2>
-        <p>Compare your download with the <a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a>. These builds have no verified publisher signature. Only proceed if you trust the source.</p>
+        <p>Compare your Mac or Windows download with the <a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a>. These builds have no verified publisher signature. Only proceed if you trust the source.</p>
         <details><summary>macOS on Apple silicon</summary>
           <p>Open the DMG, drag Open Map Video to Applications, then eject the disk image. Launch the app from Applications. This build is not notarized. If macOS cannot verify the developer, review <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> before proceeding.</p>
         </details>
         <details><summary>Windows 11</summary>
           <p>Check Settings → System → About → System type. Choose x64 for Intel or AMD, or ARM64 for Windows on Arm. Open the EXE, choose the installation folder, then select Install and Finish. If Windows blocks setup, leave protection enabled and review <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft’s guidance</a>.</p>
+        </details>
+        <details><summary>Linux</summary>
+          <p>Use Debian 13 or a compatible desktop. Find installation steps and the checksum for your package in the <a href="https://github.com/yordcode/open-map-video/releases/latest">latest GitHub release</a>.</p>
         </details>
       </section>
       <section id="credits">

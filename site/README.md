@@ -1,6 +1,6 @@
 # GitHub Pages
 
-The landing page introduces the editor, offers three downloads and shows the editor with a photo card and routes across Asia. Installation help and provider credits follow the screenshot. The page uses local assets and requires no JavaScript.
+The landing page introduces the editor, offers five downloads and shows the editor with a photo card and routes across Asia. Installation help and provider credits follow the screenshot. The page uses local assets and requires no JavaScript.
 
 ## Preview privately
 
@@ -21,6 +21,8 @@ Open http://127.0.0.1:4173/. This mode requires the local v1.0.2 QA installers a
    - `Open-Map-Video-macOS-arm64.dmg`
    - `Open-Map-Video-Windows-x64.exe`
    - `Open-Map-Video-Windows-arm64.exe`
+   - `Open-Map-Video-Linux-amd64.deb` and its `.deb.sha256` file
+   - `Open-Map-Video-Linux-arm64.deb` and its `.deb.sha256` file
    - `Open-Map-Video-encoder-sources.zip`
    - `SHA256SUMS.txt`
 4. Once publication is authorized, check each release link and deploy only the contents of `target/pages/` to GitHub Pages. The source button opens the repository.

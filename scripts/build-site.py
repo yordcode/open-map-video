@@ -49,7 +49,7 @@ else:
     html = html.replace("THIRD_PARTY.md", "credits.txt")
 
 out.mkdir(parents=True, exist_ok=True)
-for asset in ("style.css", "contours.svg", "icon.png", "editor.png"):
+for asset in ("style.css", "contours.svg", "icon.png", "editor.png", "linux-platform.svg"):
     shutil.copy2(site / asset, out / asset)
 (out / ".nojekyll").touch()
 (out / "index.html").write_text(html, encoding="utf-8")
